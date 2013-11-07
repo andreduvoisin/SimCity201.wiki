@@ -1,7 +1,7 @@
-###Team 28 (Rocket Dobby)
+###Team 28 
 ####Team Information
 
-  + Team Name: Team 28
+  + Team Name: (Rocket/Dobby)
   + Team E-Mail: usc-csci201-fall2013-team28-l@mymaillists.usc.edu
   + Team Mentor: Vincent (https://github.com/vincentchenjl)
 
@@ -12,6 +12,7 @@
   + [Documentation (GitHub)](https://github.com/usc-csci201-fall2013/team28/wiki)
   + [Requirements] (http://www-scf.usc.edu/~csci201/team/simcity201.html)
   + [Communication (Facebook)] (https://www.facebook.com/groups/582599775127899/)
+  + [Computer Science Jokes] (http://stackoverflow.com/questions/234075/what-is-your-best-programmer-joke)
 
 ####Team Members
 | No. | Name (First (Nickname) Last) |       USC Email       |                GitHub Username                |      Role      |
