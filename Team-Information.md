@@ -17,12 +17,12 @@
 ####Team Members
 | No. | Name (First (Nickname) Last) |       USC Email       |                GitHub Username                |      Role      |
 | :-: | :---------------- | :-------------------- | :-------------------------------------------- | :------------- |
-|  1  | Andre Duvoisin               | duvoisin@usc.edu      | @[starbuck](https://github.com/starbuck)      |     |
-|  2  | Angelica Tran                   | tranac@usc.edu         | @[kobol](https://github.com/[kobol)           |                |
-|  3  | Chase Wagoner               | cwagoner@usc.edu      | @[starbuck](https://github.com/starbuck)      |      |
-|  4  | David Carr                   | davidmca@usc.edu            | @[colonel](https://github.com/colonel)        |     |
-|  5  | Jerry Webb       | jerryweb@usc.edu        | @[mrfixit](https://github.com/mrfixit)        |  |
-|  6  | Maggi Yang               | maggiyan@usc.edu      | @[starbuck](https://github.com/starbuck)      |        |
+|  1  | Andre Duvoisin               | duvoisin@usc.edu      | @[aduvoisin13](https://github.com/aduvoisin13)      |     |
+|  2  | Angelica Tran                   | tranac@usc.edu         | @[tranac](https://github.com/tranac)           |                |
+|  3  | Chase Wagoner               | cwagoner@usc.edu      | @[cwagoner](https://github.com/cwagoner)      |      |
+|  4  | David Carr                   | davidmca@usc.edu            | @[sciencepro](https://github.com/sciencepro)        |     |
+|  5  | Jerry Webb       | jerryweb@usc.edu        | @[jerryweb](https://github.com/jerryweb)        |  |
+|  6  | Maggi Yang               | maggiyan@usc.edu      | @[maggiyang](https://github.com/maggiyang)      |        |
 |  7  | Shane Mileham     | smileham@usc.edu          | @[smileham-usc](https://github.com/smileham-usc)    |                |
 |  8  | Rex Xu                  | rexxu@usc.edu       | @[xurex](https://github.com/xurex)        |                |
 
