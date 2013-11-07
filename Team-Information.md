@@ -1,18 +1,19 @@
 ###Team 28 
 ####Team Information
 
-  + Team Name: (Rocket/Dobby)
-  + Team E-Mail: usc-csci201-fall2013-team28-l@mymaillists.usc.edu
-  + Team Mentor: Vincent Chen (https://github.com/vincentchenjl)
+  + Team Name:    (Rocket/Dobby)
+  + Team E-Mail:  usc-csci201-fall2013-team28-l@mymaillists.usc.edu
+  + Team Mentor:  Vincent Chen (https://github.com/vincentchenjl)
 
 ####Resources
 
-  + [Facebook] (https://www.facebook.com/groups/582599775127899/)
-  + [Requirements] (http://www-scf.usc.edu/~csci201/team/simcity201.html)
-  + [Code Repository](https://github.com/usc-csci201-fall2013/team28)
+  + [Facebook]                (https://www.facebook.com/groups/582599775127899/)
+  + [Requirements]            (http://www-scf.usc.edu/~csci201/team/simcity201.html)
+  + [Issue Tracker]           (https://github.com/usc-csci201-fall2013/team#28/issues)
+  + [Code Repository]         (https://github.com/usc-csci201-fall2013/team28)
   + [Google Document](https://docs.google.com/document/d/1J6zT3lgNR-HC7SzxEWvhCHXl1Xhy_HrpuGTUti_Q9U8/edit)
-  + [Documentation (GitHub)](https://github.com/usc-csci201-fall2013/team28/wiki)
-  + [Computer Science Jokes] (http://stackoverflow.com/questions/234075/what-is-your-best-programmer-joke)
+  + [Documentation (GitHub)]  (https://github.com/usc-csci201-fall2013/team28/wiki)
+  + [Computer Science Jokes]  (http://stackoverflow.com/questions/234075/what-is-your-best-programmer-joke)
 
 ####Team Members
 | No. | Name           |       USC Email    |                GitHub Username                  | Role  |
