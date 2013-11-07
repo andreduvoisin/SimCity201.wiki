@@ -16,14 +16,16 @@
 | :-: | :---------------- | :-------------------- | :-------------------------------------------- | :------------- |
 |  1  | Shane Mileham     | smileham@usc.edu          | @[smileham-usc](https://github.com/smileham-usc)    |                |
 |  2  | Rex Xu                  | rexxu@usc.edu       | @[xurex](https://github.com/xurex)        |                |
-|  3  | ...Ellen Tigh                   | etigh@usc.edu         | @[kobol](https://github.com/[kobol)           |                |
-|  4  | Saul Tigh                    | xo@usc.edu            | @[colonel](https://github.com/colonel)        | Team Leader    |
-|  5  | Galen (Cheif) Tyrol          | resist@usc.edu        | @[mrfixit](https://github.com/mrfixit)        | git specialist |
-|  6  | Kara Thrace                  | starbuck@usc.edu      | @[starbuck](https://github.com/starbuck)      | A* Lead        |
+|  3  | Angelica Tran                   | tranac@usc.edu         | @[kobol](https://github.com/[kobol)           |                |
+|  4  | David Carr                   | davidmca@usc.edu            | @[colonel](https://github.com/colonel)        | Team Leader    |
+|  5  | Jerry Webb       | jerryweb@usc.edu        | @[mrfixit](https://github.com/mrfixit)        | git specialist |
+|  6  | Maggi Yang               | maggiyan@usc.edu      | @[starbuck](https://github.com/starbuck)      | A* Lead        |
+|  7  | Andre Duvoisin               | maggiyan@usc.edu      | @[starbuck](https://github.com/starbuck)      | A* Lead        |
+|  8  | Maggi Yang               | maggiyan@usc.edu      | @[starbuck](https://github.com/starbuck)      | A* Lead        |
 
 ####Team Meetings
 |       Meeting       |           Time           |      Location      |
 | :------------------ | :----------------------- | :----------------- |
 | Lab                 | Wed. 06:00pm             | SAL 109            |
-| Every Monday        | Mon. 05:00pm to 10:00pm  | GFS 228            |
-| Every Tuesday       | Tue. 06:00pm to 10:00pm  | GFS 112            |
+| Weekly Meeting 1        | Mon. 05:00pm to 7:30pm  | GFS 228            |
+| Weekly Meeting 2     | Tue. 05:00pm to 10:00pm  | GFS 112            |
