@@ -23,8 +23,9 @@
 |  4  | David Carr     | davidmca@usc.edu   | @[sciencepro](https://github.com/sciencepro)    |  TBD  |
 |  5  | Jerry Webb     | jerryweb@usc.edu   | @[jerryweb](https://github.com/jerryweb)        |  TBD  |
 |  6  | Maggi Yang     | maggiyan@usc.edu   | @[maggiyang](https://github.com/maggiyang)      |  TBD  |
-|  7  | Shane Mileham  | smileham@usc.edu   | @[smileham-usc](https://github.com/smileham-usc)|  TBD  |
-|  8  | Rex Xu         | rexxu@usc.edu      | @[xurex](https://github.com/xurex)              |  TBD  |
+|  7  | Rex Xu         | rexxu@usc.edu      | @[xurex](https://github.com/xurex)              |  TBD  |
+|  8  | Shane Mileham  | smileham@usc.edu   | @[smileham-usc](https://github.com/smileham-usc)|  TBD  |
+
 
 ####Team Meetings
 |       Meeting       |           Time           |      Location      |
