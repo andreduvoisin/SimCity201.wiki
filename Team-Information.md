@@ -10,6 +10,8 @@
   + [Code Repository](https://github.com/usc-csci201-fall2013/team28)
   + [Documentation](https://docs.google.com/document/d/1J6zT3lgNR-HC7SzxEWvhCHXl1Xhy_HrpuGTUti_Q9U8/edit)
   + [Documentation (GitHub)](https://github.com/usc-csci201-fall2013/team28/wiki)
+  + [Requirements] (http://www-scf.usc.edu/~csci201/team/simcity201.html)
+  + [Communication (Facebook)] (https://www.facebook.com/groups/582599775127899/)
 
 ####Team Members
 | No. | Name (First (Nickname) Last) |       USC Email       |                GitHub Username                |      Role      |
@@ -20,12 +22,12 @@
 |  4  | David Carr                   | davidmca@usc.edu            | @[colonel](https://github.com/colonel)        | Team Leader    |
 |  5  | Jerry Webb       | jerryweb@usc.edu        | @[mrfixit](https://github.com/mrfixit)        | git specialist |
 |  6  | Maggi Yang               | maggiyan@usc.edu      | @[starbuck](https://github.com/starbuck)      | A* Lead        |
-|  7  | Andre Duvoisin               | maggiyan@usc.edu      | @[starbuck](https://github.com/starbuck)      | A* Lead        |
-|  8  | Maggi Yang               | maggiyan@usc.edu      | @[starbuck](https://github.com/starbuck)      | A* Lead        |
+|  7  | Andre Duvoisin               | duvoisin@usc.edu      | @[starbuck](https://github.com/starbuck)      | A* Lead        |
+|  8  | Chase Wagoner               | cwagoner@usc.edu      | @[starbuck](https://github.com/starbuck)      | A* Lead        |
 
 ####Team Meetings
 |       Meeting       |           Time           |      Location      |
 | :------------------ | :----------------------- | :----------------- |
 | Lab                 | Wed. 06:00pm             | SAL 109            |
-| Weekly Meeting 1        | Mon. 05:00pm to 7:30pm  | GFS 228            |
+| Weekly Meeting 1        | Mon. 05:00pm to 07:30pm  | GFS 228            |
 | Weekly Meeting 2     | Tue. 05:00pm to 10:00pm  | GFS 112            |
