@@ -1,4 +1,4 @@
-###Team 00
+###Team 28 (Rocket Dobby)
 ####Team Information
 
   + Team Name: Team 28
@@ -14,7 +14,7 @@
 ####Team Members
 | No. | Name (First (Nickname) Last) |       USC Email       |                GitHub Username                |      Role      |
 | :-: | :---------------- | :-------------------- | :-------------------------------------------- | :------------- |
-|  1  | Shane Mileham     | rook@usc.edu          | @[buccaneer](https://github.com/buccaneer)    |                |
+|  1  | Shane Mileham     | smileham@usc.edu          | @[smileham-usc](https://github.com/smileham-usc)    |                |
 |  2  | Rex Xu                  | tfoster@usc.edu       | @[toaster](https://github.com/toaster)        |                |
 |  3  | ...Ellen Tigh                   | etigh@usc.edu         | @[kobol](https://github.com/[kobol)           |                |
 |  4  | Saul Tigh                    | xo@usc.edu            | @[colonel](https://github.com/colonel)        | Team Leader    |
