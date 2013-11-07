@@ -15,7 +15,7 @@
 | No. | Name (First (Nickname) Last) |       USC Email       |                GitHub Username                |      Role      |
 | :-: | :---------------- | :-------------------- | :-------------------------------------------- | :------------- |
 |  1  | Shane Mileham     | smileham@usc.edu          | @[smileham-usc](https://github.com/smileham-usc)    |                |
-|  2  | Rex Xu                  | tfoster@usc.edu       | @[toaster](https://github.com/toaster)        |                |
+|  2  | Rex Xu                  | rexxu@usc.edu       | @[xurex](https://github.com/xurex)        |                |
 |  3  | ...Ellen Tigh                   | etigh@usc.edu         | @[kobol](https://github.com/[kobol)           |                |
 |  4  | Saul Tigh                    | xo@usc.edu            | @[colonel](https://github.com/colonel)        | Team Leader    |
 |  5  | Galen (Cheif) Tyrol          | resist@usc.edu        | @[mrfixit](https://github.com/mrfixit)        | git specialist |
