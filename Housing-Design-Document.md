@@ -144,11 +144,6 @@
         mHouse = null
         DoLeaveHouse() //Some eviction animation
 
-    msgLease(Landlord l, House h)
-       mHouse = h;
-       //some exchange of money
-
-
 ###Scheduler
 
     if (mHouse!=null)
