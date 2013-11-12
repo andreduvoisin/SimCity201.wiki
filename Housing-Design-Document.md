@@ -1,6 +1,6 @@
 #Housing Design Document
 
-##Landlord/Owner Agent
+##Landlord/Owner Role
  
 ###Data
  
@@ -95,7 +95,7 @@
     } 
 
 
-##Agent: HouseRenter
+##House Renter Role
 
 ###Data
 
