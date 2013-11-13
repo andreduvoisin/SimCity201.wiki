@@ -7,10 +7,8 @@ Message Number | Message | Parameters | [Sender] | [Recipient]
 3. | msgPayingForOrder | Invoice | Customer/Cook | Cashier
 4. | msgFulfillOrder | Order | Cashier | Worker
 5a. | msgHereIsCustomerOrder | Order | Worker | Customer
-6a. | (action: remove order) |  | Customer | 
 5b. | msgDeliverOrderToCook | Order | Worker | DeliveryTruck
 6b. | msgHereIsCookOrder | Order | DeliveryTruck | Cook
-7b. | (action: remove order) |  | Cook
 
 
 ###Finite State Machine
