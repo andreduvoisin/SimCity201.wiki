@@ -1,5 +1,5 @@
 ##Data
-`
+```
 Map<EnumItemType, Integer> mInventory;
 List<Worker> mWorkers;
 static int mWorkerIndex;
@@ -7,10 +7,10 @@ int mCash;
 
 List<Order> mOrders;
 List<Invoice> mInvoices;
-`
+```
 
 ##Messages
-`
+```
 msgOrderPlacement(Order order){
 	mOrders.add(order);
 	order.mEvent = EnumOrderEvent.ORDER_PLACED;
@@ -24,10 +24,10 @@ msgPayingForOrder(Invoice invoice){
 	else throw error?
 	stateChanged();
 }
-`
+```
 
 ##Scheduler
-`
+```
 boolean pickAndExecuteAnAction(){
 	
 	//notify customer if an order has been placed
@@ -47,10 +47,10 @@ boolean pickAndExecuteAnAction(){
 		}
 	}	
 }
-`
+```
 
 ##Actions
-`
+```
 void notifyPerson(Order order){
 	Map<Item, Integer> canFulfill;
 	int cost;
@@ -83,4 +83,4 @@ void fulfillOrder(Order order){
 	order.mWorker = mWorkers.get(mWorkerIndex++ % mNumWorkers); //TODO: here or in worker?
 	order.mWorker.msgFulfillOrder(order);
 }
-`
+```
