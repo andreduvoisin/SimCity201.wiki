@@ -6,3 +6,6 @@
 
 + [[Housing Design Document|Housing-Design-Document]]
 + [[Transportation Design Document|Transportation-Design-Document]]
++ [[Market: Interaction Diagram|Market:-Interaction-Diagram]]
+  + [[Market: Cashier|Market:-Cashier]]
+  + [[Market: Customer|Market:-Customer]]
