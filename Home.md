@@ -9,4 +9,7 @@
 + [[Market: Interaction Diagram|Market:-Interaction-Diagram]]
   + [[Market: Cashier|Market:-Cashier]]
   + [[Market: Customer|Market:-Customer]]
+  + [[Market: Cook|Market:-Cook]]
+  + [[Market: Delivery Truck|Market:-DeliveryTruck]]
+  + [[Market: Worker|Market:-Worker]]
 + [[BaseAgent (PersonAgent) Design Document|BaseAgent-(PersonAgent)-Design-Document]]
