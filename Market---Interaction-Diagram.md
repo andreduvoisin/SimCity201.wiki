@@ -40,8 +40,7 @@ Message Number | Original OrderStatus | OrderEvent | New OrderStatus | Message
 	static enum EnumOrderEvent {ORDER_PLACED, RECEIVED_INVOICE, ORDER_PAID, TOLD_TO_FULFILL, TOLD_TO_SEND, TOLD_TO_DELIVER, ORDER_READY};
 	EnumOrderEvent mEvent;
 	Map<Item, Integer> mItems;
-	Role mPersonRole; //TODO: Role???????
-
+	Role mPersonRole;
 	Worker mWorker;
 	Cashier mCashier;
 	
@@ -50,10 +49,3 @@ Message Number | Original OrderStatus | OrderEvent | New OrderStatus | Message
 	final int mTotal;
 	int mPayment;
 	boolean mPaid; //signed by the cashier
-
-
-*Customer = MarketCustomerAgent
-*Worker = MarketWorkerAgent
-*Cashier = MarketCashierAgent
-*Cook = MarketCookAgent
-*DeliveryTruck = MarketDeliveryTruckAgent
