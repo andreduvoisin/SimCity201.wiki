@@ -1,5 +1,5 @@
 ##Data
-
+```
 //mCash inherited from Person
 Map<Item, Integer> mItemInventory; //personal inventory
 Map<Item, Integer> mItemsDesired; //not ordered yet
@@ -10,10 +10,10 @@ List<Invoice> mInvoices;
 Cashier mCashier;
 
 int mMarketToOrderFrom = 0; //TODO: use for market switching % Market.getNumMarkets
-
+```
 
 ##Messages
-
+```
 	void msgInvoiceToPerson(Map<Item, Integer> cannotFulfill, Invoice invoice){
 		mInvoices.add(invoice);
 
@@ -36,10 +36,10 @@ int mMarketToOrderFrom = 0; //TODO: use for market switching % Market.getNumMark
 		order.mStatus = EnumOrderEvent.RECEIVED_ORDER;
 		stateChanged();
 	}
-
+```
 
 ##Scheduler
-
+```
 boolean pickAndExecuteAnAction(){
 
 	//form order
@@ -65,11 +65,10 @@ boolean pickAndExecuteAnAction(){
 
 	return false;
 }
-
-
+```
 
 ##Actions
-
+```
 void formOrder(){
 	//TODO: form order
 }
@@ -99,3 +98,4 @@ void payForOrder(Order order){
 void removeOrder(Order order){
 	remove from mOrders and mInvoices
 }
+```
