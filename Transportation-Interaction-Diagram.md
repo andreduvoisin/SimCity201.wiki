@@ -7,3 +7,4 @@
 2 | **bus** | person.msgBoardBus() | **person** | Bus arrived at waiting stop; instruct person to board
 3 | **person** | bus.msgGoingTo(this, int riderDestination) | **bus** | Boarding person tells bus destination stop
 4 | **bus** | person.msgAtYourStop() | **person** | Bus at destination; instruct person to get off
+5 | **person** | bus.msgImOff(this) | **bus** | Person off bus
