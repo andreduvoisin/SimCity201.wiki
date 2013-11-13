@@ -1,4 +1,4 @@
-##Interaction Diagram
+###Interaction Diagram
 
 Message Number | Message | Parameters | [Sender] | [Recipient]
 --- | --- | --- | --- | ---
@@ -11,6 +11,9 @@ Message Number | Message | Parameters | [Sender] | [Recipient]
 5b. | msgDeliverOrderToCook | Order | Worker | DeliveryTruck
 6b. | msgHereIsCookOrder | Order | DeliveryTruck | Cook
 7b. | (action: remove order) | Cook
+
+
+###Finite State Machine
 
 Message Number | Original OrderStatus | OrderEvent | New OrderStatus | Message
 --- | --- | --- | --- | ---
@@ -25,11 +28,13 @@ Message Number | Original OrderStatus | OrderEvent | New OrderStatus | Message
 7b. | FULFILLING | RECEIVED_ORDER | DONE | (action: remove order)
 
 
-Item
+###Classes
+
+####Item
 	static enum EnumItemType = new enum {item possibilities}
 	static Map<Item, Integer> sPrices;
 
-Order
+####Order
 	static enum EnumOrderStatus {CARTED, PLACED, PAYING, PAID, PAYMENT_RECEIVED, ORDERING, DELIVERING, DONE};
 	EnumOrderStatus mStatus;
 	static enum EnumOrderEvent {ORDER_PLACED, RECEIVED_INVOICE, ORDER_PAID, TOLD_TO_FULFILL, TOLD_TO_SEND, TOLD_TO_DELIVER, ORDER_READY};
@@ -40,7 +45,7 @@ Order
 	Worker mWorker;
 	Cashier mCashier;
 	
-Invoice
+####Invoice
 	Order mOrder;
 	final int mTotal;
 	int mPayment;
