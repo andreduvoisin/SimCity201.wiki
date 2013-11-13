@@ -20,8 +20,8 @@ class myCustomer{
 int location;
 
 //Agent Correspondents//
-Guard mguard;
-myCustomer mcustomer;
+Guard guard;
+myCustomer customer;
 
 ```
 ### Messages
