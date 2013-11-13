@@ -10,7 +10,7 @@ Message Number | Message | Parameters | [Sender] | [Recipient]
 6a. | (action: remove order) |  | Customer | 
 5b. | msgDeliverOrderToCook | Order | Worker | DeliveryTruck
 6b. | msgHereIsCookOrder | Order | DeliveryTruck | Cook
-7b. | (action: remove order) | Cook
+7b. | (action: remove order) |  | Cook
 
 
 ###Finite State Machine
