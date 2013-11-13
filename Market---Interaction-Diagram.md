@@ -3,7 +3,7 @@
 Message Number | Message | Parameters | [Sender] | [Recipient]
 --- | --- | --- | --- | ---
 1. | msgOrderPlacement | Order | Customer/Cook | Cashier
-2. | msgInvoiceToPerson | Map<Item, Integer>, Invoice Cashier | Customer/Cook
+2. | msgInvoiceToPerson | Map<Item, Integer>, Invoice | Cashier | Customer/Cook
 3. | msgPayingForOrder | Invoice | Customer/Cook | Cashier
 4. | msgFulfillOrder | Order | Cashier | Worker
 5a. | msgHereIsCustomerOrder | Order | Worker | Customer
