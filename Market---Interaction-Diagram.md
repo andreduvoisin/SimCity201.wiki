@@ -1,10 +1,11 @@
-
  -Design Document: Market-
 
 -----------------------------------------INTERACTION DIAGRAM-----------------------------------------
 
 Market
+
 Message Number | Original OrderStatus | OrderEvent | New OrderStatus | Message | Parameters | [Sender] | [Recipient]
+--- | --- | --- | --- | --- | --- | ---
 1. | CARTED | 1 | PLACED | msgOrderPlacement | Order | Customer/Cook | Cashier
 2. | PLACED | ORDER_PLACED | PAYING | msgInvoiceToPerson | Map<Item, Integer>, Invoice Cashier | Customer/Cook
 3.	PAYING					RECEIVED_INVOICE	PAID						msgPayingForOrder				Invoice	 					Customer/Cook	Cashier					
@@ -45,4 +46,3 @@ Invoice
 *Cashier = MarketCashierAgent
 *Cook = MarketCookAgent
 *DeliveryTruck = MarketDeliveryTruckAgent
-
