@@ -1,55 +1,50 @@
-#Transportation Design Document
-
 ##Bus("driver") Agent
 
 ###Data
 
-    List<BusStop> mBusStops
-
-    // If realistic, the bus needs a rider limit
-    List<Rider> mRiders
+    List<BusStop> mBusStops;
+    List<Rider> mRiders;
+    int mBusCurrentStop;
 
     class BusStop {
-        List<Person> mWaitingPeople
+        List<Person> mWaitingPeople;
     }
 
     class Rider {
-        Person mPerson
-        int mDestination
+        Person mPerson;
+        int mDestination;
     }
-
-    int mBusCurrentStop
 
 
 ###Messages
 
     // From Person upon arriving at a bus stop
     msgNeedARide(Person p, int riderCurrentStop) {
-        mBusStops.get(riderCurrentStop).waitingPeople.add(p)
+        mBusStops.get(riderCurrentStop).waitingPeople.add(p);
     }
 
     // From Person upon boarding the bus
     msgGoingTo(Person p, int riderDestination) {
-        mRiders.add(new Rider(p, riderDestination))
-        mBusStops.get(mBusCurrentStop).remove(p)
+        mRiders.add(new Rider(p, riderDestination));
+        mBusStops.get(mBusCurrentStop).remove(p);
     }
 
     // From Person upon getting off the bus
     msgImOff(Person p) {
 		for (Rider) r in mRiders
             if r.mPerson == p
-                mRiders.remove(r)
+                mRiders.remove(r);
     }
 
 
 ###Scheduler
 
-    if mRiders.size() > 0
-        then TellRidersToGetOff()
-    if mBusStops.get(mBusCurrentStop).mWaitingPeople.size() > 0
-        then TellRidersToBoard()
+    if (mRiders.size() > 0)
+        TellRidersToGetOff();
+    if (mBusStops.get(mBusCurrentStop).mWaitingPeople.size() > 0);
+        TellRidersToBoard();
     else
-        AdvanceToNextStop()
+        AdvanceToNextStop();
 
 
 ###Actions
@@ -57,12 +52,12 @@
     TellRidersToGetOff() {
         for (Rider) r in mRiders
             if (r.mDestination == mBusCurrentStop) 
-                r.msgAtYourStop()
+                r.msgAtYourStop();
     }
 
     TellRidersToBoard() {
         for (Person) p in mBusStops.get(mBusCurrentStop).mWaitingPeople
-            p.msgBoardBus()
+            p.msgBoardBus();
     }
 
     AdvanceToNextStop() {
@@ -71,5 +66,5 @@
 	
         // Gui has a list of bus stop coordinates
         // gui.DoAdvance()
-        mBusCurrentStop++
+        mBusCurrentStop++;
     }
