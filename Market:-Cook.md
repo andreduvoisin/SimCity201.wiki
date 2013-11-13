@@ -1,6 +1,6 @@
 ##Data
 ```
-RestaurantCashierRole mRestaurantCashier;	//form restaurantCookRole
+RestaurantCashierRole mRestaurantCashier;		//from restaurantCookRole
 Map<Item, Integer> mItemInventory;			//from restaurantCookRole
 Map<Item, Integer> mItemsDesired;			//from restaurantCookRole
 
