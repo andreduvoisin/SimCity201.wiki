@@ -11,6 +11,7 @@ Message Number | Message | Parameters | [Sender] | [Recipient]
 5b. | msgDeliverOrderToCook | Order | Worker | DeliveryTruck
 6b. | msgHereIsCookOrder | Order | DeliveryTruck | Cook
 7b. | (action: remove order) |  | Cook
+8b. | msgDeliveryTruckReady |  | DeliveryTruck | Cashier
 
 
 ###Finite State Machine
@@ -20,7 +21,7 @@ Message Number | Original OrderStatus | OrderEvent | New OrderStatus | Message
 1. | CARTED | 1 | PLACED | msgOrderPlacement
 2. | PLACED | ORDER_PLACED | PAYING | msgInvoiceToPerson
 3. | PAYING | RECEIVED_INVOICE | PAID | msgPayingForOrder
-4. | PAID | ORDER_PAID | ORDERING | msgFulfillOrder
+4. | PAID | ORDER_PAID | PROCESSING | msgFulfillOrder
 5a. | ORDERING | TOLD_TO_FULFILL | FULFILLING | msgHereIsCustomerOrder
 6a. | FULFILLING | RECEIVED_ORDER | DONE | (action: remove order)
 5b. | ORDERING | TOLD_TO_SEND | DELIVERING | msgDeliverOrderToCook
@@ -43,7 +44,7 @@ Message Number | Original OrderStatus | OrderEvent | New OrderStatus | Message
 	Role mPersonRole;
 	Worker mWorker;
 	Cashier mCashier;
-	
+	DeliveryTruck mDeliveryTruck;
 ####Invoice
 	Order mOrder;
 	final int mTotal;
