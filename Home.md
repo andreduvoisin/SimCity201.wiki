@@ -4,7 +4,9 @@
 
 ##Design Documents
 
-+ [[Housing Design Document|Housing-Design-Document]]
++ [[Housin: Interaction Diagram|Housing-Interaction-Diagram]]
+  + [[Housing: Landlord/Owner|Housing:-Landlord-Owner]]
+  + [[Housing: Renter|Housing:-Renter]]
 + [[Transportation Design Document|Transportation-Design-Document]]
 + [[Market: Interaction Diagram|Market:-Interaction-Diagram]]
   + [[Market: Cashier|Market:-Cashier]]
