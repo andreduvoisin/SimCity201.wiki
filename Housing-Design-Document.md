@@ -1,6 +1,6 @@
 #Housing Interaction Diagram
 
-#Normative
+##Normative
 
 Message Number | Message | Parameters | [Sender] | [Recipient]
 --- | --- | --- | --- | ---
@@ -10,14 +10,14 @@ Message Number | Message | Parameters | [Sender] | [Recipient]
 4. | msgSendPayment | PersonAgent, Landlord/Owner, Amount | Renter | Bank
 5. | msgHereIsBankStatement | SSN of Renter, Amount | Bank | Landlord/Owner
 
-#Non-Norm 1 - Housing Request Denied
+##Non-Norm 1 - Housing Request Denied
 
 Message Number | Message | Parameters | [Sender] | [Recipient]
 --- | --- | --- | --- | ---
 1. | msgIWouldLikeToLiveHere | PersonAgent, Credit Score | Renter | Landlord/Owner
 2. | msgApplicationDenied |  | Landlord/Owner | Renter
 
-#Non-Norm 2 - Renter Does Not Pay
+##Non-Norm 2 - Renter Does Not Pay
 
 Message Number | Message | Parameters | [Sender] | [Recipient]
 --- | --- | --- | --- | ---
@@ -28,7 +28,7 @@ Message Number | Message | Parameters | [Sender] | [Recipient]
 4. | msgSendPayment | PersonAgent, Landlord/Owner, Amount | Renter | Bank
 5. | msgHereIsBankStatement | SSN of Renter, Amount | Bank | Landlord/Owner
 
-#Non-Norm 3 - Renter Does Not Pay, Must Be Evicted
+##Non-Norm 3 - Renter Does Not Pay, Must Be Evicted
 
 Message Number | Message | Parameters | [Sender] | [Recipient]
 --- | --- | --- | --- | ---
