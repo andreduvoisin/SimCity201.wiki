@@ -47,7 +47,7 @@
 ###Actions
 
     RequestHousing()
-        msgIWouldLikeToLiveHere(me, me.mCreditScore)
+        myLandLord.msgIWouldLikeToLiveHere(me, me.mCreditScore)
 
     PayBill(Bill b)
         me.bank.msgSendPayment(this, b.mLandLord, b.amt); 
