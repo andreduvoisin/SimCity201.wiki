@@ -5,7 +5,7 @@
 ##Design Documents
 
 + [[Housing Interaction Diagrams|Housing-Design-Document]]
-  + [[Housing: Landlord/Owner|Housing:-Landlord-Owner]]
+  + [[Housing: Landlord|Housing:-Landlord]]
   + [[Housing: Renter|Housing:-Renter]]
 + [[Transportation Interaction Diagram|Transportation-Interaction-Diagram]]
 + [[Transportation Design Document|Transportation-Design-Document]]
