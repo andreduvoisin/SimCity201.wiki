@@ -12,7 +12,6 @@ Message Number | Message | Parameters | [Sender] | [Recipient]
 4d. | msgOpenAccount	| Customer, amount	| Customer	| Teller
 5a. | HereIsBalance	| balance		| Teller	| Customer
 5b. | HereIsLoan	| loan, transaction	| Teller	| Cusotmer
-
 0.  | msgOffWork | Teller | Teller | Guard
 
 ##Non-Norm 1 - Robbery
