@@ -1,27 +1,27 @@
-##Landlord/Owner Role
+##Landlord Role
  
 ###Data
  
     PersonAgent me
-    Timer rentTimer;
+    Timer mRentTimer;
     SimCityGui gui
-    List<Renter> RenterList;
-    List<House> HousesList
-    int mMinCreditScore Requirement;
+    List<Renter> mRenterList;
+    List<House> mHousesList
+    int mMinCreditScoreRequirement;
     Enum RenterState{RentPaid, OwesRent, RentOverdue};
-    Boolean TimeToCheckRent = false;
+    Boolean mTimeToCheckRent = false;
  
     Class Renter(){
             PersonAgent p;
-            RenterState state;
-        int creditscore; 
-        House house; 
+            RenterState mState;
+            int mCreditscore; 
+            House mHouse; 
     }
  
  
 ###Messages
 
-    msgIWouldLikeToLiveHere(Peasant p, int creditScore){
+    msgIWouldLikeToLiveHere(Person p, int creditScore){
         RenterList.add(new Renter(p, creditScore));
     }
  
