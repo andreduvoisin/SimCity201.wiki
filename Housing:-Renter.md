@@ -7,27 +7,13 @@
     LandLord myLandLord
     Class Bill {
         LandLord mLandLord
-        double amt
-        BillState status = Pending
+        double mAmt
+        BillState mStatus = Pending
     }
     House mHouse = null
     Timer maintainTimer;
-    Boolean TimeToMaintain = false;
-    List<Bill> bills
-
-
-###Actions
-
-    RequestHousing()
-        msgIWouldLikeToLiveHere(me, me.mCreditScore)
-
-    PayBill(Bill b)
-        me.bank.msgSendPayment(this, b.mLandLord, b.amt); 
-        bills.remove(b)
-    Maintain()
-        //run timer for some period of time, animate
-        h.timeSinceLastMaintenance = 0;
-
+    Boolean mTimeToMaintain = false;
+    List<Bill> mBills
 
 ###Messages
 
@@ -57,3 +43,15 @@
         TimeToMaintain = false;
         maintainTimer.start()
         Maintain()
+
+###Actions
+
+    RequestHousing()
+        msgIWouldLikeToLiveHere(me, me.mCreditScore)
+
+    PayBill(Bill b)
+        me.bank.msgSendPayment(this, b.mLandLord, b.amt); 
+        bills.remove(b)
+    Maintain()
+        //run timer for some period of time, animate
+        h.timeSinceLastMaintenance = 0;
