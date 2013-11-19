@@ -20,3 +20,4 @@
   + [[Bank: Customer|Bank:-Customer-Design-Document]]
   + [[Bank: Guard|Bank:-Guard-Design-Document]]
   + [[Bank: Teller|Bank:-Teller-Design-Document]]
++ [[Control Panel Design Document|Control-Panel-Design-Document]]
