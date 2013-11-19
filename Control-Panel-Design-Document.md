@@ -3,7 +3,9 @@
 + Start
 + Pause
 + Default Scenario
-+ Non-Normative Scenario
+  * implemented in v1
++ Non-Normative Scenarios
+  * ...to be implemented in v2
 + Alter Configuration Settings for:
   + 8 Restaurants
   + Market
