@@ -1,5 +1,5 @@
 + Person person
-+ Bus busDispatch
++ BusDispatch busDispatch
 
 \# | Sender | Message | Recipient | Description
 ---|---|---|---|---
