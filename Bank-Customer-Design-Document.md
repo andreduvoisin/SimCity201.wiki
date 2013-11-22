@@ -1,4 +1,3 @@
-# Customer Design Document
 ## BankCustomer extends Role
 ### Data
 ```
