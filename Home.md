@@ -4,7 +4,7 @@
 
 ##Design Documents
 
-#####[[BaseAgent (PersonAgent)|BaseAgent-(PersonAgent)]]]
+#####[[BaseAgent (PersonAgent)|BaseAgent-(PersonAgent)]]
 
 #####[[Control Panel|Control-Panel]]
 
