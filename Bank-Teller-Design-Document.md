@@ -1,4 +1,3 @@
-# Bank Teller Design Document
 ## Teller extends Role
 ### Data
 ```
