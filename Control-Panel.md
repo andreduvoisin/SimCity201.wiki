@@ -1,4 +1,3 @@
-# Control Panel Design Document
 ## Features
 + Start
 + Pause
