@@ -1,3 +1,7 @@
+See also:
++ [[BusInstance class|Transportation:-BusInstance]]
++ [[BusStop class|Transportation:-BusStop]]
+
 ###Data
 ```
 ArrayList<BusInstance> Buses;
