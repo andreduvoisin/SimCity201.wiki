@@ -1,4 +1,3 @@
-# BaseAgent Design Document
 ## PersonAgent extends Agent implements Person
 ### Data
 ```
