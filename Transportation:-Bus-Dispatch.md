@@ -12,11 +12,11 @@ msgGuiArrivedAtStop(int busNum) {
     if (NoBusesBusy()) AtLeastOneBusy.release();
 }
 
-public void msgNeedARide(Rider r, int riderCurrentStop) {
+msgNeedARide(Rider r, int riderCurrentStop) {
     BusStops.get(riderCurrentStop).WaitingPeople.add(r);
 }
 
-public void msgImOn(Rider r) {
+msgImOn(Rider r) {
     BusStops.get(r.getLocation()).mWaitingPeople.remove(r);
     if ∃ BusInstance b in Buses ∋ b.CurrentStop == r.getLocation())
             b.Riders.add(r);
