@@ -1,5 +1,3 @@
-##House Renter Role
-
 ###Data
 
     enum BillStates { Pending, Paid }
