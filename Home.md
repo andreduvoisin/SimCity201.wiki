@@ -8,6 +8,8 @@
   + [[Housing: Landlord|Housing:-Landlord]]
   + [[Housing: Renter|Housing:-Renter]]
 + [[Transportation Interaction Diagram|Transportation-Interaction-Diagram]]
+  + [[Transportation: Bus Dispatch|Transportation:-Bus-Dispatch]]
+  + [[Transportation: Bus Rider|Transportation:-Bus-Rider]]
 + [[Market: Interaction Diagram|Market:-Interaction-Diagram]]
   + [[Market: Cashier|Market:-Cashier]]
   + [[Market: Customer|Market:-Customer]]
