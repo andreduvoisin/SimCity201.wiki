@@ -1,5 +1,3 @@
-###Interaction Diagram
-
 Message Number | Message | Parameters | [Sender] | [Recipient]
 --- | --- | --- | --- | ---
 1. | msgOrderPlacement | Order | Customer/Cook | Cashier
