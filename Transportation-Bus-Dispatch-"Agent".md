@@ -1,6 +1,6 @@
 See also:
-+ [[BusInstance class|Transportation:-BusInstance]]
-+ [[BusStop class|Transportation:-BusStop]]
++ [[BusInstance class|Transportation-BusInstance-class]]
++ [[BusStop class|Transportation-BusStop-class]]
 
 ###Data
 ```
