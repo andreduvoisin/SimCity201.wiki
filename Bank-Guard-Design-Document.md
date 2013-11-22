@@ -1,4 +1,3 @@
-# Bank Guard Design Document
 ## Guard extends Role
 ### Data
 ```
