@@ -1,5 +1,3 @@
-#Housing Interaction Diagram
-
 ##Normative
 
 Message Number | Message | Parameters | [Sender] | [Recipient]
