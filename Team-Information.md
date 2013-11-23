@@ -1,7 +1,7 @@
 ###Team 28 
 ####Team Information
 
-  + Team Name:    (Rocket/Dobby)
+  + Team Name:    Dobby
   + Team E-Mail:  usc-csci201-fall2013-team28-l@mymaillists.usc.edu
   + Team Mentor:  Vincent Chen (https://github.com/vincentchenjl)
 
