@@ -22,10 +22,10 @@
 |  2  | Angelica Tran  | tranac@usc.edu     | @[tranac](https://github.com/tranac)            |Rosmerta|
 |  3  | Chase Wagoner  | cwagoner@usc.edu   | @[cwagoner](https://github.com/cwagoner)        |Stan Shunpike|
 |  4  | David Carr     | davidmca@usc.edu   | @[sciencepro](https://github.com/sciencepro)    |Ollivander|
-|  5  | Jerry Webb     | jerryweb@usc.edu   | @[jerryweb](https://github.com/jerryweb)        |Moody|
-|  6  | Maggi Yang     | maggiyan@usc.edu   | @[maggiyang](https://github.com/maggiyang)      |Luna|
+|  5  | Jerry Webb     | jerryweb@usc.edu   | @[jerryweb](https://github.com/jerryweb)        |Mad-eye Moody|
+|  6  | Maggi Yang     | maggiyan@usc.edu   | @[maggiyang](https://github.com/maggiyang)      |Luna Lovegood|
 |  7  | Rex Xu         | rexxu@usc.edu      | @[xurex](https://github.com/xurex)              |Griphook|
-|  8  | Shane Mileham  | smileham@usc.edu   | @[smileham-usc](https://github.com/smileham-usc)|Hermione|
+|  8  | Shane Mileham  | smileham@usc.edu   | @[smileham-usc](https://github.com/smileham-usc)|Hermione Granger|
 
 
 ####Team Meetings
