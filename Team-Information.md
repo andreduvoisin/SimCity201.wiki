@@ -18,14 +18,14 @@
 ####Team Members
 | No. | Name           |       USC Email    |                GitHub Username                  | Role  |
 | :-: | :------------- | :----------------- | :---------------------------------------------- | :---- |
-|  1  | Andre Duvoisin | duvoisin@usc.edu   | @[aduvoisin13](https://github.com/aduvoisin13)  |  TBD  |
-|  2  | Angelica Tran  | tranac@usc.edu     | @[tranac](https://github.com/tranac)            |  TBD  |
-|  3  | Chase Wagoner  | cwagoner@usc.edu   | @[cwagoner](https://github.com/cwagoner)        |  TBD  |
-|  4  | David Carr     | davidmca@usc.edu   | @[sciencepro](https://github.com/sciencepro)    |  TBD  |
-|  5  | Jerry Webb     | jerryweb@usc.edu   | @[jerryweb](https://github.com/jerryweb)        |  TBD  |
-|  6  | Maggi Yang     | maggiyan@usc.edu   | @[maggiyang](https://github.com/maggiyang)      |  TBD  |
-|  7  | Rex Xu         | rexxu@usc.edu      | @[xurex](https://github.com/xurex)              |  Team Leader |
-|  8  | Shane Mileham  | smileham@usc.edu   | @[smileham-usc](https://github.com/smileham-usc)|  TBD  |
+|  1  | Andre Duvoisin | duvoisin@usc.edu   | @[aduvoisin13](https://github.com/aduvoisin13)  |Flitwick|
+|  2  | Angelica Tran  | tranac@usc.edu     | @[tranac](https://github.com/tranac)            |Rosmerta|
+|  3  | Chase Wagoner  | cwagoner@usc.edu   | @[cwagoner](https://github.com/cwagoner)        |Stan Shunpike|
+|  4  | David Carr     | davidmca@usc.edu   | @[sciencepro](https://github.com/sciencepro)    |Ollivander|
+|  5  | Jerry Webb     | jerryweb@usc.edu   | @[jerryweb](https://github.com/jerryweb)        |Moody|
+|  6  | Maggi Yang     | maggiyan@usc.edu   | @[maggiyang](https://github.com/maggiyang)      |Luna|
+|  7  | Rex Xu         | rexxu@usc.edu      | @[xurex](https://github.com/xurex)              |Griphook|
+|  8  | Shane Mileham  | smileham@usc.edu   | @[smileham-usc](https://github.com/smileham-usc)|Hermione|
 
 
 ####Team Meetings
