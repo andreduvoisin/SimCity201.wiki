@@ -13,7 +13,8 @@ Based on the restaurant a PersonAgent is assigned, a proper Waiter Role is locat
                 subRole =new DavidWaiterRole(super.mPerson)
                 //Creates a new Waiter role in this team member's restaurant
                 DavidRestaurantPanel.getInstance().addWaiter((DavidWaiterRole)subRole);
-                //Adds the newly created role to this team member's restaurant panel, where its GUI is created, it is added to the waiter list and it messages the Host
+                //Adds the newly created role to this team member's restaurant panel, 
+                //where its GUI is created, it is added to the waiter list and it messages the Host
             case 1: // Chase
             case 2: // Jerry
             case 3: // Maggi
