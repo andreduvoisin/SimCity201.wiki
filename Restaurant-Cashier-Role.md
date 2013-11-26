@@ -1,5 +1,3 @@
-Based on the restaurant a PersonAgent is assigned, a proper Cashier Role is located and assigned.
-
 ###Data
 
     Role subRole
@@ -7,6 +5,8 @@ Based on the restaurant a PersonAgent is assigned, a proper Cashier Role is loca
 
 ###Methods
     
+Based on the restaurant a PersonAgent is assigned, a proper Cashier Role is located and assigned.
+
     setRestaurant(int restaurantID) 
         switch(restaurantID)
             case 0: // Andre
