@@ -22,6 +22,7 @@ Based on the restaurant a PersonAgent is assigned, a proper Cashier Role is loca
             case 6: // Angelica
             case 7: // Rex
 
+Since roles are instantiated without people by the SortingHat and ConfigParer, a setPerson method is needed to activate this role with a real PersonAgent
+
     setPerson(Person person)
         super.mPerson = person;
-        //Since roles are instantiated without people by the SortingHat and ConfigParer, a setPerson method is needed to activate this role with a real PersonAgent
