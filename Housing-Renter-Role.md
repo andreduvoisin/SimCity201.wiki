@@ -1,15 +1,14 @@
 ###Data
 
-    enum BillStates { Pending, Paid }
+    enum EnumBillState { Pending, Paid }
     PersonAgent me
     LandLord myLandLord
     Class Bill {
-        LandLord mLandLord
+        int mLandLordSSN;
         double mAmt
-        BillState mStatus = Pending
+        EnumBillState mStatus = Pending
     }
-    House mHouse = null
-    Timer maintainTimer;
+    House mHouse = null //From HousingBaseRole
     Boolean mTimeToMaintain = false;
     List<Bill> mBills
 
@@ -21,11 +20,11 @@
     msgApplicationDenied()
         mHouse = null
 
-    msgRentDue(Landlord l, double total)
-        bills.add(new Bill(l, total))
+    msgRentDue(int LandLordSSN, double total)
+        mBills.add(new Bill(ssn, total))
 
-    msgOverdueNotice(Landlord l, double total)
-        bills.add(new Bill(l, total)
+    msgOverdueNotice(int LandLordSSN, double total)
+        mBills.add(new Bill(ssn, total))
     
     msgEviction()
         mHouse = null
@@ -35,21 +34,24 @@
 
     if (mHouse!=null)
         If there exists a Bill b in bills such that b.status == Pending
-        PayBill(Bill b)
+        PayBill(Bill b);
 
-    if (TimeToMaintain)
+    if (mHungry) {
+        EatAtHome();
+
+    if (mTimeToMaintain)
         TimeToMaintain = false;
-        maintainTimer.start()
         Maintain()
 
 ###Actions
 
     RequestHousing()
-        myLandLord.msgIWouldLikeToLiveHere(me, me.mCreditScore)
+        myLandLord.msgIWouldLikeToLiveHere(this, mPerson.getCash(), mPerson.getSSN())
 
     PayBill(Bill b)
-        me.bank.msgSendPayment(this, b.mLandLord, b.amt); 
+        me.bank.msgSendPayment(mPerson.getSSN(), b.mLandLordSSN, b.amt); 
         bills.remove(b)
-    Maintain()
-        //run timer for some period of time, animate
-        h.timeSinceLastMaintenance = 0;
+
+    Maintain() // In Housing Base Role
+       
+    EatFood() // In Housing Base Role
