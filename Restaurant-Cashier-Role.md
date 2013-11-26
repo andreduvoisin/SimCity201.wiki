@@ -9,15 +9,15 @@ Based on the restaurant a PersonAgent is assigned, a proper Cashier Role is loca
 
     setRestaurant(int restaurantID) 
         switch(restaurantID)
-            case 0: // Andre
-                subRole = AndreRestaurantPanel.getInstance().cashier;
+            case 0: // David
+                subRole = DavidRestaurantPanel.getInstance().cashier;
                 //Obtains the empty, already instantiated Cashier role in this team member's restaurant
                 subRole.setPerson(super.mPerson)
                 //Sets the PersonAgent in this role to the mPerson in this role (inherited from baserole), thereby making it active
             case 1: // Chase
             case 2: // Jerry
             case 3: // Maggi
-            case 4: // David
+            case 4: // Andre
             case 5: // Shane
             case 6: // Angelica
             case 7: // Rex
