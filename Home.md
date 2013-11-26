@@ -4,7 +4,7 @@
 
 ##Design Documents
 
-+ [[BaseAgent (PersonAgent)|BaseAgent-(PersonAgent)]]
++ [[PersonAgent|PersonAgent]]
 + [[Control Panel|Control-Panel]]
 + [[Housing Interaction Diagram|Housing-Interaction-Diagram]]
   + [[Landlord Role|Housing-Landlord-Role]]
