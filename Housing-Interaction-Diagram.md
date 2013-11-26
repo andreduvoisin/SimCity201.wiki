@@ -38,10 +38,12 @@ Message Number | Message | Parameters | [Sender] | [Recipient]
 
 ##Housing Classes
 
-    class House {
-        int x, y location //for animating
-        final double rent
-        Person occupant 
+    class CityHouse {
+        int mHouseNum;
+        int xLocation, yLocation;
+        double mRent;
+        HousingRenter mOccupant;
+        HousingType type;
     } 
 
 
