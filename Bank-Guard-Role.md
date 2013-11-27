@@ -1,37 +1,25 @@
-## Guard extends Role
+### BankGuardRole extends BaseRole implements BankGuard
 ### Data
 ```
-class myTeller{
-	Teller t
-	bool Available
-}
-
-//Synch Lists to avoid errors
-List<myTeller> tellers;
-List<Customer> customers;
-List<Customer> criminals;
+Map  <BankTeller, Boolean> tellers;
+List <BankCustomer> customers;
+List <BankCustomer> criminals;
 ```
 
 ### Messages
 ```
 
-needService(Customer c){
+msgNeedService(Customer c){
 	customers.add(c);
 }
 
-readyToWork(Teller t){
-	tellers.add(t, true);
+msgReadyToWork(Teller t){
+	tellers.put(t, true);
 }
-
-readyForNext(Teller t){
-	t.available = true;
-}
-
-offWork(Teller t){
+msgOffWork(Teller t){
 	tellers.remove(t);
 }
-
-robberAlert(Customer c){
+msgRobberAlert(Customer c){
 	criminals.add(c);
 }
 ```
@@ -40,20 +28,22 @@ robberAlert(Customer c){
 ```
 if there exists a c in criminals:
 	killRobber(c);
+        criminals.remove(c);
 if there exists a c in customers AND
 there exists a t in tellers such that t.available:
 	provideService(c, t);
+        customer.remove(c);
+        tellers.put(t, false);
 ```
 
 ### Actions
 ```
 killRobber(Customer c){
-	//Gui Actions
+	//GUI Interactions
+        c.msgStopRobber();
 }
 
 provideService(Customer c, Teller t){
-	c.GoToTeller(t);
-	customers.remove(c);
-	t.available = false;
+	c.msgGoToTeller(t);
 }
 ```
