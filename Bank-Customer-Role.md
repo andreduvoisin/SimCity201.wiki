@@ -1,24 +1,20 @@
 ## BankCustomer extends Role
 ### Data
 ```
-/*
- *These variables are from the 
- *base Person which customer extends
-int SSN;
-string name;
-float status;
-double cash;
-*/
-
-double loan;
-double balance;
 double transaction;
 
-Map<String, double> actions;
+List <BankAction> actions;
 /*Example: (Deposit, 34.23), (Loan, 3000.23)*/
 
+class BankAction{
+  Action {Deposit, Loan, Payment, Open, Robbery};
+  double amount;
+}
+
 State state;
-{none, waiting, gotTeller, atTeller, received, error}
+{None, Waiting, Moving, Teller};
+Event event;
+{none, Assigned, Arrived, Received};
 
 //Agent Correspondents//
 Guard guard;
@@ -27,64 +23,54 @@ Teller teller;
 
 ### Messages
 ```
-GoToTeller(Teller t){
+msgGoToTeller(Teller t){
 	this.teller = t;
-	state = gotTeller;
+	event = Assigned;
 }
 
-atTeller(){
+msgAtLocation(){
 	//from gui
-	state = atTeller;
+	event = Arrived;
 }
 
-HereIsBalance(double balance){
-	this.balance = balance;
-	state = received;
+msgHereIsBalance(double balance){
+	transaction = balance;
+	event = Received;
 }
-/*
-HereIsBalance(double balance, double transaction){
-	this.balance = balance;	
-	this.transaction = transaction;
-	state = received;
-}
-*/
-HereIsLoan(double loan, double transaction)}
-	this.loan = loan;
-	this.transaction = transcation;
+
+msgHereIsLoan(double loan)}
+	transaction = loan;
+	event = Received;
 	state = received;
 }
 
-AccountError(){
-	state = error;
-}	
+msgStopRobber(){
+        /GUI Interactions
+}
 ```
 
 ### Scheduler
 ```
-if state = none:
-	WaitInLine();
+if state = none && event = none:
+	waitInLine()
 	state = waiting;
-if state = gotTeller:
-	doGoToTeller(t.location);
-	state = waiting;
-if state = atTeller:
-	if actions.empty():
-		Leave();
-	else:
-		initiateTransaction();
-		state = waiting;
-if state = received:
+if state = waiting && event = assigned:
+	goToTeller();
+	state = moving;
+if state = moving && event = arrived:
+	state = teller;
+if state = teller && event = arrived:
+	pickAction();
+        event = none;
+if state = teller && event = received:
 	processTransaction();
-	state = atTeller;
-if state = error:
-	processError();
-	state = atTeller;
+	event = arrived;
 ```
 
 ### Actions
 ```
-WaitInLine(){
-	guard.needService(this);
+waitInLine(){
+	guard.msgNeedService(this);
 }
 
 Leave(){
@@ -92,52 +78,46 @@ Leave(){
 }
 
 initiateTransaction(){
+        if (actions is empty)
+          leave()
 	action = actions[0].key   (string)
 	amount = actions[0].value (double)
-	//implement with switch/case statement//
+
 	if action = deposit:
-		teller.deposit(this, amount);
+		teller.msgDeposit(this, SSN, amount);
 	elif action = loan:
-		teller.applyLoan(this, amount);
+		teller.msgLoan(this, SSN, amount);
 	elif action = payment:
-		teller.makePayment(this, amount);
+		teller.msgPayment(this, SSN, amount);
 	elif action = open:
-		teller.openAccount(this, amount);
+		teller.msgOpen(this, SSN, amount);
 	elif action = robbery:
-		teller.robbery(this.amount);
+		teller.msgRobbery(this, SSN, amount);
 }
 		
 processTransaction(){
 	action = actions[0].key   (string)
 	amount = actions[0].value (double)
 	*actions.remove(top)*
-	//implement with switch/case statement//
+
 	if action = deposit:
-		cash -= amount; //CHECK VAR in Base?
+		cash += transaction;
 	elif action = loan:
 		cash += transaction;
 		if(transaction = 0):
-			//that means loan rejected
-			//what to do?? new action??
+			//loan rejected
 		else:
 			//loan successful
+                        cash += transaction
+                        loan = transaction
 	elif action = payment:
-		//no need for action, loan is updated
+		loan -= transaction
 	elif action = open:
-		cash -= amount;
+		cash = transaction
 	elif action = robbery:
 		cash += amount;
 }
 
-processError(){
-	//what to do??
-	action = actions[0].key   (string)
-	amount = actions[0].value (double)
-	if action = open
-		//account already opened
-	else:
-		//acount not open yet
-		//open account first?
-		//insert (open, depValue) into actions?
-}
+leave(){
+         teller.msgLeaving();
 ```
