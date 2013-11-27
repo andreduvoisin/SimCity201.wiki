@@ -1,135 +1,184 @@
 ## PersonAgent extends Agent implements Person
 ### Data
 ```
-List<Role> roles; //i.e. WaiterRole, BankTellerRole, etc.
+//Static Data//
+int sSSN;
 
-enum PersonAction {TimeToWork, IsHungry, BuyHouse, BuyCar}
-Set<PersonAction> actions;
+//Roles & Jobs//
+EnumJobType {Bank, Housing, Market, Restaurant, etc}
+EnumRestaurantRole {Host, Cook, Cashier, Waiter, Customer}
+Map<Role, Boolean> mRoles;
+HousingBaseRole mHouseRole;
+Role mJobRole;
+Boolean mAtJob;
 
-enum PersonState {Eating, Working, Shopping};
-PersonState state;
+//Lists//
+List<Person> mFriends;
+SortedSet<Event> mEvents;
+Map<EnumItemType, Integer> mItemInventory;
+Map<EnumItemType, Integer> mItemsDesired;
+Set<Location> mHomeLocations;
 
-// Assigned in Constructor when PersonAgent is initialized.
-static int SSN;
-int mySSN;
-static int timeSchedule;
-int myTimeSchedule;
+//Personal Variables//
+String mName;
+int mTimeShift;
+double mCash;
+double mLoan;
+boolean mHasCar;
 
-double money;
-int stateOfWealth; //based on money
-double credit; //credit card
-int creditScore;
+//Role References//
+CityPerson mPersonGui;
+BankMasterTellerRole mMasterTeller;
 
-int mealsToEat;
-int age;
-
-boolean hasHome;
-boolean hasLoan;
-boolean hasCar;
-
-List<Restaurant> restaurants;
-Restaurant restaurantChoice;
-
-Home home;
-Work work;
-Market market;
-Role job;
-
-// All information about the city.
-```
-### Scheduler
-```
-// WORK
-if actions.contains(PersonAction.TimeToWork) {
-	actions.remove(PersonAction.TimeToWork);
-	GoToWork();
-}
-
-// ROLE
-Boolean anytrue = F;
-for each r in roles such that r.active = T
-	anytrue = r.pickAndExecuteAnAction();
-return anytrue;
-
-// PERSONAL
-if actions.contains(PersonAction.IsHungry) {
-	actions.remove(PersonAction.IsHungry);
-	EatFood();
-}
-if actions.contains(PersonAction.BuyHouse) {
-	actions.remove(PersonAction.BuyHouse);
-	BuyHouse();
-}
-if actions.contains(PersonAction.BuyCar) {
-	actions.remove(PersonAction.BuyCar);
-	BuyCar();
-}
+//PAEA Helpers//
+Semaphore semAnimationDone;
+Boolean mRoleFinished;
 ```
 ### Messages
 ```
-// From GUI or timer.
-msgGotHungry() {
-	actions.add(PersonAction.IsHungry);
+msgTimeShift(){
+  mRoleFinished = true;
+  if (Time.GetShift() == mTimeShift){
+    mJobRole in mRoles is true
+  }
+  //Leave Job//
+  if (it is the time shift after job)
+    mAtJob = false;
+    mJobRole in mRoles is false
+    mPersonGui.setPresent()
 }
+msgAddEvent(Event event){
+  if event is RSVP 1
+    might be ignored
+  else
+    mEvents.add(event)
+}
+msgAnimationDone(){
+  if semAnimationDone has no permits left:
+    semAnimationDone.release();
+}
+msgRoleFinished(){
+  mRoleFinished = true;
+  mPersonGui.setPresent();
+  roles in mRoles set to false
+}
+msgHereIsPayment(int senderSSN, double amount){
+  mCash+=amount;
+}
+msgOverdrawnAccount(double loan){
+  mLoan += loan;
+}
+```
+### Scheduler
+```
+if mRoleFinished and !mAtJob:
+  iterate through mEvents:
+    if event time <= Time.getTime()
+      processEvent(event);
+      return true;
 
-// From GUI or timer.
-msgTimeToWork() {
-	actions.add(PersonAction.TimeToWork);
-}
-
-// From GUI or timer.
-msgBuyHouse() {
-	actions.add(PersonAction.BuyHouse);
-}
-
-// From GUI or timer.
-msgBuyCar() {
-	actions.add(PersonAction.BuyCar);
-}
+for roles in mRoles:
+  if role is active:
+    role.pickAndExecuteAnAction();
+    return true;
 ```
 ### Actions
 ```
-GoToWork() {
-	DoGoTo(work.location);
-	work.getHost().msgImHere(job);
-	job.active = T;
-	state = PersonState.Working;
-}
+processEvent(Event event){
+  mAtJob = false;
+  if event == GET_CAR:
+    getCar();
+  elif event == EAT:
+    eatFood();
+    mEvents.add(new Event(event, 24));
+  elif event == DEPOSIT_CHECK:
+    depositCheck();
+  elif event == ASK_FOR_RENT:
+    invokeRent();
+  elif event == MAINTAIN_HOUSE:
+    invokeMaintainence();
+  elif event == INVITE1:
+    inviteToParty();
+  elif event == INVITE2:
+    reinviteDeadbeats();
+  elif event == RSVP1:
+    respondToRSVP();
+  elif event == RSVP2:
+    respondToRSVP();
+  elif event == PARTY:
+    throwParty(event);
+  elif event == JOB:
+    goToJob(); mAtJob = true;
+    mEvents.add(new Event(event, 24));
 
-EatFood() {
-	// What will be our algorithm to figure out which to do?
-	switch(random(2)) {
-		case 0:
-			// Eat at home.
-			DoGoTo(home.location);
-			roles.find(HouseRenterRole).active = T;
-			DoGoMakeFoodAtHome();
-			state = PersonState.Eating;
-			break;
-		case 1:
-			// Eat at restaurant.
-			// What will be our algorithm to figure out which restaurant to go to?
-			restaurantChoice = restaurants.chooseRestaurant();
-			DoGoTo(restaurantChoice.location);
-			restaurantChoice.getHost().msgImHungry(roles.find(CustomerRole));
-			roles.find(CustomerRole).active = T;
-			state = PersonState.Eating;
-			break;
-	}
+  mEvents.remove(event);
 }
-
-BuyHouse() {
-	DoGoTo(market.location);
-	market.getHost().msgImHere(roles.find(MarketCustomerRole));
-	roles.find(MarketCustomerRole).active = T;
-	state = PersonState.Shopping;
+goToJob(){
+  mPersonGui.DoGoToDestination(mJobLocation);
+  mJobRole in mRoles set to active
 }
-
-BuyCar() {
-	DoGoTo(market.location);
-	market.getHose().msgImHere(roles.find(MarketCustomerRole));
-	roles.find(MarketCustomerRole).active = T;
-	state = PersonState.Shopping;
+getCar(){
+  mPersonGui.DoGoToDestination(ContactList.MARKET);
+  MarketCustomer role set to active
+  mItemsDesired.put(CAR, 1);
+  mHasCar = true;
+}
+eatFood(){
+  if isCheap() and has house:
+    mHouseRole.msgEatAtHome();
+    mPersonGui.DoGoToDestination(ContactList.HOME);
+  else:
+    RestaurantCustomer role set to active
+    restaurantChoice = mRestaurantNumber;
+    mPersonGui.DoGoToDestination(ContactList.RESTAURANT.restaurantChoice);
+}
+isCheap(){
+  if has loan or cash < 30:
+    return true;
+  return false;
+}
+depositCheck(){
+  mPersonGui.DoGoToDestination(ContactList.BANK);
+  int deposit = check;
+  BankCustomer role set to active
+  bankCustomerRole.mActions.add(new BankAction(Deposit, check));
+  if person has loan:
+    bankCustomerRole.mActions.add(new BankAction(Payment, cash));
+}
+planParty(int time){
+  mEvents.add(new Event(Invite1, time));
+  mEvents.add(new Event(Invite2, time+4));
+  mEvents.add(new Event(Party, time+32));
+}
+throwParty(Event event){
+  mPersonGui.DoGoToDestination(event.mLocation);
+  mHouseRole.gui.setPresent();
+  go to host house
+  mHouseRole.gui.DoParty();
+}
+inviteToParty(){
+  for all friends:
+    Event party = new Event(Party, 24));
+    Event rsvp = new Event(Rsvp1, -1));
+    friend.msgAddEvent(rsvp);
+    friend.msgAddEvent(party);
+}
+reinviteDeadbeats(){
+  for list of attendees in party event:
+    Event rsvp2 = new Event (Rsvp2, -1);
+    friend.msgAddEvent(rsvp2);
+}
+respondToRSVP(){
+  if party is during job shift:
+    remove self from list of attendees;
+  else:
+    set self to true in attendee map;
+}
+invokeRent(){
+  mHouseRole.msgTimeToCheckRent();
+}
+invokeMaintainence(){
+  mJobRole.msgTimeToMaintain;
 }
 ```
 ### Utilities
@@ -141,4 +190,5 @@ public void addRole(Role r) {
 public void removeRole(Role r) {
 	roles.remove(r);
 }
+//Standard getters/setters for variables//
 ```
