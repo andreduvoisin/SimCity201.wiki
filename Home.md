@@ -27,6 +27,7 @@
   + [[Customer Role|Bank-Customer Role]]
   + [[Guard Role|Bank-Guard Role]]
   + [[Teller Role|Bank-Teller Role]]
+  + [[Master Teller Role|Bank-Master-Teller-Role]]
 + [[Transportation Interaction Diagram|Transportation-Interaction-Diagram]]
   + [[Bus Dispatch "Agent"|Transportation-Bus-Dispatch]]
   + [[Bus Rider Role|Transportation-Bus-Rider-Role]]
