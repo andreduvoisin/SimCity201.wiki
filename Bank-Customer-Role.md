@@ -45,7 +45,7 @@ msgHereIsLoan(double loan)}
 }
 
 msgStopRobber(){
-        /GUI Interactions
+        //GUI Interactions
 }
 ```
 
