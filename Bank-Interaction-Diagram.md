@@ -27,3 +27,4 @@ Message Number | Message | Parameters | [Sender] | [Recipient]
 1. | msgRobbery 	| Customer, amount 	| Customer | Teller
 2. | msgHereIsBalance	| balance		| Teller   | Customer
 3. | msgRobberAlert	| Customer		| Teller   | Guard
+4. | msgStopRobber      |                       | Guard    | Customer
