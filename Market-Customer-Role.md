@@ -1,11 +1,12 @@
 ##Data
 ```
 //mCash inherited from Person
-Map<Item, Integer> mItemInventory; //personal inventory
-Map<Item, Integer> mItemsDesired; //not ordered yet
+Map<EnumItemType, Integer> mItemInventory; //personal inventory
+Map<EnumItemType, Integer> mItemsDesired; //not ordered yet
+Map<EnumItemType, Integer> mCannotFulfill
 
-List<Order> mOrders;
-List<Invoice> mInvoices;
+List<MarketOrder> mOrders;
+List<MarketInvoice> mInvoices;
 
 Cashier mCashier;
 
@@ -14,27 +15,14 @@ int mMarketToOrderFrom = 0; //TODO: use for market switching % Market.getNumMark
 
 ##Messages
 ```
-	void msgInvoiceToPerson(Map<Item, Integer> cannotFulfill, Invoice invoice){
+	void msgInvoiceToPerson(Map<EnumItemType, Integer> cannotFulfill, MarketInvoice invoice){
 		mInvoices.add(invoice);
-
-		//not being fulfilled
-		for (iItem : cannotFulfill){
-			add int to mItemsDesired
-		}
-
+		mCannotFulfill = cannotFulfill;
 		invoice.mOrder.mEvent = EnumOrderEvent.RECEIVED_INVOICE;
-		stateChanged();
 	}
 
-
 	void msgHereIsCustomerOrder(Order order){
-
-		for ecah item in order{
-			add to mItems
-		}
-
-		order.mStatus = EnumOrderEvent.RECEIVED_ORDER;
-		stateChanged();
+		order.mEvent = EnumOrderEvent.RECEIVED_ORDER;
 	}
 ```
 
@@ -42,60 +30,73 @@ int mMarketToOrderFrom = 0; //TODO: use for market switching % Market.getNumMark
 ```
 boolean pickAndExecuteAnAction(){
 
-	//form order
-
-	for (Order iOrder : mOrders){
-		if ((iOrder.mStatus == EnumOrderStatus.CARTED) && (1)){
-			iOrder.mStatus == EnumOrderStatus.PLACED;
-			placeOrder(iOrder);
-			return true;
+	/for(MarketInvoice invoice : mInvoices) {
+			MarketOrder order = invoice.mOrder;
+			if(order.mStatus == EnumOrderStatus.PAYING && order.mEvent == EnumOrderEvent.RECEIVED_INVOICE) {
+				order.mStatus = EnumOrderStatus.PAID;
+				payAndProcessOrder(invoice);
+				return true;
+			}
 		}
-		if ((iOrder.mStatus == EnumOrderStatus.PAYING) && (iOrder.mEvent == EnumOrderEvent.RECEIVED_INVOICE)){
-			iOrder.mStatus == EnumOrderStatus.PAID;
-			payForOrder(iOrder);
-			return true;
+		for(MarketOrder order : mOrders) {
+			if(order.mStatus == EnumOrderStatus.FULFILLING && order.mEvent == EnumOrderEvent.RECEIVED_ORDER) {
+				order.mStatus = EnumOrderStatus.DONE;
+				completeOrder(order);
+				return true;
+			}
+		}
+		for(MarketOrder order : mOrders) {
+			if(order.mStatus == EnumOrderStatus.CARTED) {
+				order.mStatus = EnumOrderStatus.PLACED;
+				placeOrder(order);
+				return true;
+			}
+		}
+		//check efficiency of method
+		for(EnumItemType iType : mItemsDesired.keySet()) {
+			if(mItemsDesired.get(iType) != 0) {
+				createOrder();
+				return true;
+			}
 		}
 
-		if ((iOrder.mStatus == EnumOrderStatus.FULFILLING) && (iOrder.mEvent == EnumOrderEvent.RECEIVED_ORDER)){
-			iOrder.mStatus == EnumOrderStatus.DONE;
-			removeOrder(iOrder);
-			return true;
-		}
-	}
-
-	return false;
-}
+		return false;
 ```
 
 ##Actions
 ```
-void formOrder(){
-	//TODO: form order
+void CreateOrder(){
+	HashMap<EnumItemType,Integer> items = new HashMap<EnumItemType,Integer>();
+		for(EnumItemType iItemType : mItemsDesired.keySet()) {
+			items.put(iItemType,mItemsDesired.get(iItemType));
+			mItemsDesired.put(iItemType,0);
+		}
+	MarketOrder order = new MarketOrder(items, this);		
+	mOrders.add(order);
 }
 
 void placeOrder(Order order){
+	DoGoToMarket();
 	mCashier.msgOrderPlacement(order);
 }
 
-void payForOrder(Order order){
-	Invoice invoice;
-	for (Invoice iInvoice : mInvoice){
-		if (iInvoice.mOrder = order) invoice = iInvoice;
-		break;
-	}
-	if (invoice == null) throw error
-
-	if (invoice.mTotal > mCash){
-		throw error?
-	}
-
-	mCash -= invoice.mTotal;
+void payAndProcessOrder(Order order){
 	invoice.mPayment += invoice.mTotal;
-
-	mCashier.msgPayingForOrder(invoice);
+		ContactList.SendPayment(mPerson.getSSN(), invoice.mMarketBankNumber, invoice.mPayment);
+		
+		for(EnumItemType item : mCannotFulfill.keySet()) {
+			mItemsDesired.put(item, mItemsDesired.get(item)+mCannotFulfill.get(item));
+		}
+		
+		mCashier.msgPayingForOrder(invoice);
+		mInvoices.remove(invoice);
+		DoWaitForOrder();
 }
 
-void removeOrder(Order order){
-	remove from mOrders and mInvoices
+void completeOrder(Order order){
+	for(EnumItemType item : order.mItems.keySet()) {
+			mItemInventory.put(item, mItemInventory.get(item)+order.mItems.get(item));
+		}
+		DoLeaveMarket();
 }
 ```
