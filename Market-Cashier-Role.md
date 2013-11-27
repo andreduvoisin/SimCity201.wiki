@@ -1,27 +1,29 @@
 ##Data
 ```
-Map<EnumItemType, Integer> mInventory;
-List<Worker> mWorkers;
-static int mWorkerIndex;
-int mCash;
 
-List<Order> mOrders;
-List<Invoice> mInvoices;
+EnumMarketType mMarketType;
+Map<EnumItemType, Integer> mInventory;
+List<MarketWorker> mWorkers;
+static int mWorkerIndex;
+int mBankAccount;
+
+List<MarketOrder> mOrders;
+List<MarketInvoice> mInvoices;
+List<MarketDeliveryTruck> mDeliveryTrucks;
 ```
 
 ##Messages
 ```
-msgOrderPlacement(Order order){
+msgOrderPlacement(MarketOrder order){
 	mOrders.add(order);
 	order.mEvent = EnumOrderEvent.ORDER_PLACED;
 	stateChanged();
 }
 
-msgPayingForOrder(Invoice invoice){
+msgPayingForOrder(MarketInvoice invoice){
 	if (invoice.mTotal == invoice.mPayment){
 		invoice.mOrder.mEvent = EnumOrderEvent.ORDER_PAID;
 	}
-	else throw error?
 	stateChanged();
 }
 ```
@@ -32,13 +34,14 @@ boolean pickAndExecuteAnAction(){
 	
 	//notify customer if an order has been placed
 	if (mOrders.size() > 0){
-		for (Order iOrder : mOrders){
+		for (MarketOrder iOrder : mOrders){
 			if ((iOrder.mStatus == EnumOrderStatus.PLACED) && (iOrder.mEvent == EnumOrderEvent.ORDER_PLACED)){
 				iOrder.mStatus = EnumOrderStatus.PAYING;
-				notifyPerson(iOrder);
+				processOrderAndNotifyPerson(iOrder);
 				return true;
 			}
-
+                }
+                for (MarketOrder iOrder : mOrders) {
 			if ((iOrder.mStatus == EnumOrderStatus.PAID) && (iOrder.mEvent == EnumOrderEvent.ORDER_PAID)){
 				iOrder.mStatus = EnumOrderStatus.ORDERING;
 				fulfillOrder(iOrder);
@@ -51,36 +54,38 @@ boolean pickAndExecuteAnAction(){
 
 ##Actions
 ```
-void notifyPerson(Order order){
-	Map<Item, Integer> canFulfill;
-	int cost;
+void processOrderAndNotifyPerson(MarketOrder order){
+	Map<EnumItemType, Integer> cannotFulfill;
+	int cost = 0;
 
 	//set cost
-	for (EnumItemType iItemType : order.mItems.keySet()){
-		int amountCanFulfill = Math.max(order.mItems.get(iItemType), mInventory.get(iItemType));
-		canFulfill.put(iItemType, amountCanFulfill);
-		cost += cost of item * amountCanFulfill;
-	}
+	for (EnumItemType item : order.mItems.keySet()){
+		if( mInventory.get(item) < order.mItems.get(item) ) {
+			cannotFulfill.put(item, order.mItems.get(item) - mInventory.get(item) );
+			mInventory.put(item, 0);
+			cost += getPrice(item) * mInventory.get(item)
+		else {
+			mInventory.put(item, mInventory.get(item) - order.mItems.get(item) )
+			cost += getPrice(item) * order.mItems.get(item)
+		}
+		
+		Role personRole = order.mPersonRole;
+		MarketInvoice invoice = new MarketInvoice(order, cost, mBankAccount);
 
+		else if (personRole is a Cook)
+			order.mDeliveryTruck = getMarketDeliveryTruck()
+			RestaurantCookInterface cook = order.mPersonRole
+			cook.msgInvoiceToPerson(cannotFulfill, invoice);
 
-	Person person = order.mPerson;
-	Invoice invoice = new Invoice(order, cost);
-
-	//if a cook
-	if (person instanceof Cook){
-		Cook cook = (Cook) order.mPerson;
-		cook.msgInvoiceToPerson(canFulfill, invoice);
-	}
-
-	//if a customer
-	else if (person instanceof Customer){
-		Customer customer = (Customer) order.mPerson;
-		customer.msgInvoiceToPerson(canFulfill, invoice);
+		else if (personRole is a Customer)
+			MarketCustomer customer = order.mPersonRole
+			customer.msgInvoiceToPerson(cannotFulfill, invoice)
+		}
 	}
 }
 
 void fulfillOrder(Order order){
-	order.mWorker = mWorkers.get(mWorkerIndex++ % mNumWorkers); //TODO: here or in worker?
+	order.mWorker = mWorkers.get(mWorkerIndex++ % mNumWorkers); 
 	order.mWorker.msgFulfillOrder(order);
 }
 ```
