@@ -31,3 +31,4 @@
 + [[Transportation Interaction Diagram|Transportation-Interaction-Diagram]]
   + [[Bus Dispatch "Agent"|Transportation-Bus-Dispatch]]
   + [[Bus Rider Role|Transportation-Bus-Rider-Role]]
++ [[Party Interaction Diagram|Party Interaction Diagram]]
