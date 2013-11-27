@@ -1,4 +1,4 @@
-##Normative
+##Normative 1
 
 Message Number | Message | Parameters | [Sender] | [Recipient]
 --- | --- | --- | --- | ---
@@ -14,6 +14,12 @@ Message Number | Message | Parameters | [Sender] | [Recipient]
 6.  | msgLeaving        |                       | Customer      | Teller
 0.  | msgOffWork | Teller | Teller | Guard
 
+##Normative 2
+Message Number | Message | Parameters | [Sender] | [Recipient]
+--- | --- | --- | --- | ---
+1.  | msgSendPayment   | senderSSN, receiverSSN, amount | PersonAgent | MasterTeller
+2.  | msgHereIsPayment | senderSSN, amount | MasterTeller | PersonAgent
+(3.)| msgOverdrawnAccount | loan | MasterTeller | PersonAgent
 ##Non-Norm 1 - Robbery
 
 Message Number | Message | Parameters | [Sender] | [Recipient]
