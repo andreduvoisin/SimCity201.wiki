@@ -1,28 +1,26 @@
 ##Data
 ```
 RestaurantCashierRole mRestaurantCashier;		//from restaurantCookRole
-Map<Item, Integer> mItemInventory;			//from restaurantCookRole
-Map<Item, Integer> mItemsDesired;			//from restaurantCookRole
+Map<EnumItemType, Integer> mItemInventory;			//from restaurantCookRole
+Map<EnumItemType, Integer> mItemsDesired;			//from restaurantCookRole
 
-Map<Item, Integer> mCannotFulfill;
+Map<EnumItemType, Integer> mCannotFulfill;
 
-List<Order> mOrders;
-List<Invoice> mInvoices;
+List<MarketOrder> mOrders;
+List<MarketInvoice> mInvoices;
 
 MarketCashierRole mMarketCashier;	//market cashier for this specific market
 ```
 
 ##Messages
 ```
-msgInvoiceToPerson(Map<Item, Integer> cannotFulfill, Invoice invoice) {
+msgInvoiceToPerson(Map<EnumItemType, Integer> cannotFulfill, MarketInvoice invoice) {
 	mInvoices.add(invoice);
-	
 	mCannotFulfill = cannotFulfill;
-	
 	invoice.mOrder.mEvent = RECEIVED_INVOICE;
 }
 
-msgHereIsCookOrder(Order o) {
+msgHereIsCookOrder(MarketOrder o) {
 	o.mStatus = RECEIVED_ORDER;
 }
 ```
@@ -60,20 +58,16 @@ placeOrder(Order o) {
 
 payAndProcessOrder(Invoice i) {
 	i.mPayment = i.mTotal;
-	
+	ContactList.SendPayment(mPerson.getSSN(), i.marketBankNumber, i.mPayment)
 	if ∃ item in cannotFulfill	
 		then mItemsDesired.get(item) += cannotFulfill.get(item);
-
-	mRestaurantCashier.msgHereIsInvoice(i);	//tell restaurant about payment
 	mMarketCashier.msgPayingForOrder(i);
 	mInvoices.remove(i);
 }
 
 completeOrder(Order o) {
 	foreach item in o.mItems
-		mItemInventory.get(item) += i.o.mItems.get(item);
-
-	mOrders.remove(o);
+		mItemInventory.put(item, mItemInventory.get(item)+o.mItems.get(item));
 	
 }
 ```
