@@ -1,131 +1,112 @@
-## Teller extends Role
+## BankTellerRole extends BaseRole implements BankTeller
 ### Data
 ```
-class Account{
-	int ID;
-	string name;
+class BankAccount{
+	Person person;
 	double loan = 0;
 	double balance = 0;
 }
-//Bank Database//
-static List<Account> accounts;
-class myCustomer{
-	Customer c;
-	double amount;
-	State state;
-	{none, deposit, open, loan, payment, robbery}
+
+class MyCustomer{
+        int SSN;
+        PersonAgent person;
+	BankCustomer customer;
+        double amount;
+	Transaction {none, deposit, open, loan, payment, robbery}
 }
 //Gui Coordinate//
 int location;
 
 //Agent Correspondents//
 Guard guard;
-myCustomer customer;
+MyCustomer customer;
+BankMasterTeller msterTeller;
 
+//Database//
+Map <Integer, Integer> accountIndex;
+List <BankAccount> accounts;
 ```
 ### Messages
 ```
-msgDeposit(Customer c, double amount){
+msgDeposit(Customer c, int SSN, double amount){
 	customer.c = c;
 	customer.amount = amount;
-	customer.state = deposit;
+	customer.transaction = deposit;
 }
 
-msgApplyLoan(Customer c, double amount){
+msgLoan(Customer c, int SSN, double amount){
 	customer.c = c;
+        customer.SSN = SSN;
 	customer.amount = amount;
-	customer.state = loan;
+	customer.transaction = loan;
 }
 
-msgMakePayment(Customer c, double amount){
+msgPayment(Customer c, int SSN, double amount){
 	customer.c = c;
+        customer.SSN = SSN
 	customer.amount = amount;
-	customer.state = payment;
+	customer.transaction = payment;
 }
 
-msgOpenAccount(Customer c, double amount){
-	customer = c;
+msgOpen(Customer c, int SSN, double amount, PersonAgent person){
+	customer.c = c;
+        customer.SSN = SSN;
 	customer.amount = amount;
-	customer.state = open;
+	customer.transaction = open;
+
+        customer.mPerson = person;
 }
 
-msgRobbery(Customer c, double amount){
-	customer = c;
+msgRobbery(Customer c, int SSN, double amount){
+	customer.c = c;
+        customer.SSN = SSN;
 	customer.amount = amount;
-	customer.state = robbery;
+	customer.transaction = robbery;
+}
+
+msgLeaving(){
+        guard.msgReadyToWork(this);
 }
 ```
 ### Scheduler
 ```
 if customer.state = deposit
-	Deposit(customer);
+	deposit();
 if customer.state = loan;
-	ProcessLoan(customer);
+	loan();
 if customer.state = payment;
-	MakePayment(customer);
+	payment();
 if customer.state = open;
-	OpenAccount(customer);
+	open();
 if customer.state = robbery
-	Robbery(customer);
-
-//place c.state=none after action call
-//to avoid possible race conditions/recall
-
+	robbery();
 ```
 ### Actions
 ```
-Deposit(myCustomer c){
-	if there exists an account in accounts
-	such that account.ID = c.c.ID:
-		account.balance += c.amount;
-		c.c.HereIsBalance(account.balance);
-	else:
-		c.c.AccountError();
-	c.state = none;
+deposit(){
+	customer account.balance += customer.amount;
+        customer.customer.msgHereIsBalance(balance);
 }
 
-ProcessLoan(myCustomer c){
-	if there exists an account in accounts
-	such that account.ID = c.c.ID:
-		if c.c.status > (riskThreshold) AND account.loan = 0:
-			account.loan = c.amount;
-			setTimer(c.c.HereIsLoan(account.loan, c.amount);
-		else:
-			setTimer(c.c.HereIsLoan(account.loan, 0);
-	else:
-		c.c.AccountError();
-	c.state = none;
+loan(){
+	if balance >= loan/2
+            customer.customer.msgHereIsLoan(customer.amount)
+        else
+            customer.customer.msgHereIsLoan(0)
 }
 
-MakePayment(myCustomer c){
-	if there exists an account in accounts
-	such that account.ID = c.c.ID:
-		account.loan -= c.amount;
-		c.c.HereIsLoan(account.loan, 0);
-	else:
-		c.c.AccountError();
-	c.state = none;
+payment(){
+	customer loan -= customer.amount
+        customer.customer.msgHereIsLoan(0);
 }
 
-OpenAccount(myCustomer c){
-	if there exists an account in accounts
-	such that account.ID = c.c.ID:
-		c.c.AccountError()
-	else:
-		accounts.add(new Account(c.c.name, c.c.ID, c.amount))
-		c.c.HereIsBalance(account.balance)
-	c.state = none;
+open(){
+	accounts.add( new BankAccount(customer info) )
+        customer.customer.msgHereIsBalance(customer.amount);
 }
 
-Robbery(myCustomer c){
-	c.c.HereIsBalance(null, c.amount);
-	//essentially creates money out of nowhere
-	//gives the robber the amount he/she wants
-	//won't create inflation, criminal will be terminated
-	if there exists an account in accounts
-	such that account.ID = c.c.ID:
-		accounts.remove(account)
-	guard.robberAlert(c);
-	c.state = none;
+robbery(){
+	customer account.balance += customer.amount;
+        customer.customer.msgHereIsBalance(balance);
 }
 ```
