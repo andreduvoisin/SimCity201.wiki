@@ -1,4 +1,4 @@
-## BankCustomer extends Role
+## BankCustomerRole extends BaseRole implements BankCustomer
 ### Data
 ```
 double transaction;
