@@ -1,16 +1,16 @@
 ##Data
 ```
-List<Order> mOrders;
+List<MarketOrder> mOrders;
 ```
 
 ##Messages
 ```
-msgFulfillOrder(Order o) {
+msgFulfillOrder(MarketOrder o) {
 	mOrders.add(o);
 	o.mEvent = ORDER_PAID;
 }
 
-msgOrderFulfilled(Order o) {				//from animation
+msgOrderFulfilled(MarketOrder o) {				//from animation
 	if(o.mPersonRole = instanceOf(MarketCustomerRole))
 		then o.mEvent = TOLD_TO_FULFILL;
 	else
@@ -29,23 +29,23 @@ if ∃ order in mOrders ∈ order.mStatus = ORDERING & order.mEvent = TOLD_TO_FU
 if ∃ order in mOrders ∈ order.mStatus = ORDERING & order.mEvent = TOLD_TO_SEND
 	then o.mStatus = DELIVERING;
 	sendOrder(order);
+DoGoToHomePosition();
 ```
 
 ##Actions
 ```
-processOrder(Order o) {
+processOrder(MarketOrder o) {
 	DoFulfillOrder(o);						//animation call
 }
 
-fulfillOrder(Order o) {
+fulfillOrder(MarketOrder o) {
 	DoGoToFront();							//animation call
 	o.mPersonRole.msgHereIsCustomerOrder(o);
 	mOrders.remove(o);
 }
 
-sendOrder(Order o) {
+sendOrder(MarketOrder o) {
 	DoGoToDeliveryTruck(o.mDeliveryTruck);	//animation call
-
 	o.mDeliveryTruck.msgDeliverOrderToCook(o);
 	mOrders.remove(o);
 }
