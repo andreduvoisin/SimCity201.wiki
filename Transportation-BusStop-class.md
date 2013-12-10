@@ -1,6 +1,5 @@
 ```
 class BusStop {
-    int StopNumber;
-    ArrayList<Rider> WaitingPeople;
+    ArrayList<TransportationRider> mWaitingPeople;
 }
 ```
