@@ -1,43 +1,27 @@
 ###Data
+```
+Role subRole;
+int restaurantID;
+```
 
-    Role subRole
-    int restaurantID
-	AlertTag mAlertTag;
-	List<MarketBill> mMarketBills = Collections.synchronizedList(new ArrayList<MarketBill>())
-	//Holds the list of bills sent from the market
-	enum EnumBillStatus {PLACED, PAYING}
-	
 ###Methods
-    
 Based on the restaurant a PersonAgent is assigned, a proper Cashier Role is located and assigned.
+```
+setRestaurant(int restaurantID) {
+    switch (restaurantID) {
+        // X: 0 = Andre, 1 = Chase, 2 = Jerry, 3 = Maggi, 4 = David, 5 = Shane, 6 = Angelica, 7 = Rex
+        case X:
+            subRole = new TeamMemberXCashierRole(super.mPerson, this);
+            if (TeamMemberXRestaurant.cashier == null) {
+                TeamMemberXRestaurant.cashier = subRole;
+            }
+            else {
+                subRole = TeamMemberXRestaurant.cashier;
+            }
+    }
+}
 
-    setPerson(Person person) 
-		super.mPerson = person
-        switch(restaurantID)
-            case 0: // Andre
-			    mAlertTag = AlertTag.R0; 
-				//Used to display messages on the Trace panel
-                subRole = new AndreCashierRole(super.mPerson, this)
-                //Obtains the empty, already instantiated Cashier role in this team member's restaurant
-                if(AndreRestaurant.cashier == null) 
-				   AndreRestaurant.cashier = (AndreCashierRole) subRole
-				
-				else 
-				   subRole = AndreRestaurant.cahsier;
-				//If there isn't an instance of an AndreRestaurant.cashier then the subRole will switch to AndreCashierRole. Otherwise
-				//the subRole will become the already existing AndreRestaurant.cashier
-			//Each subsequential case follows the above example for each of the different restaurants	
-            case 1: // Chase
-            case 2: // Jerry
-            case 3: // Maggi
-            case 4: // David
-            case 5: // Shane
-            case 6: // Angelica
-            case 7: // Rex
-
-
-Since all of the Cashiers for each Restaurants interact with the same two markets, the messegases sent by the markets to the
-cashiers are the same
+Each Restaurant's cashiers interact with the same two markets; each cashier sends the same messages.
 
 	msgPlacedMarketOrder(MarketOrder o, MarketCashier c)
 		synchronized(mMarketBills)
