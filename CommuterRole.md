@@ -1,6 +1,6 @@
 ###Data
 ```
-Location Destination, CurrentLocation, HousingLocation;
+Location Destination, CurrentLocation;
 int CurrentBusStop, DestinationBusStop;
 TransportationBus Bus;
 enum State { walking, atBusStop, waitingForBus, boardingBus, ridingBus, exitingBus, noNewDestination }
