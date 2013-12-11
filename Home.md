@@ -1,5 +1,3 @@
-##Team 28
-
 [[Team Information|Team-Information]]
 
 ##Design Documents
@@ -7,11 +5,11 @@
 + [[PersonAgent|PersonAgent]]
 + [[Control Panel|Control-Panel]]
 + [[Housing Interaction Diagram|Housing-Interaction-Diagram]]
-  + [[Housing Base Role|Housing-Base-Role]]
-  + [[Housing Landlord Role|Housing-Landlord-Role]]
-  + [[Housing Owner Role|Housing-Owner-Role]]
-  + [[Housing Renter Role|Housing-Renter-Role]]
-+ [[Restaurant Base Interface|Restaurant-Base-Interface]]
+  + [[HousingBaseRole|HousingBaseRole]]
+  + [[HousingLandlordRole|HousingLandlordRole]]
+  + [[HousingOwnerRole|HousingOwnerRole]]
+  + [[HousingRenterRole|HousingRenterRole]]
++ Restaurant Roles
   + [[Restaurant Cashier Role|Restaurant-Cashier-Role]]
   + [[Restaurant Cook Role|Restaurant-Cook-Role]]
   + [[Restaurant Customer Role|Restaurant-Customer-Role]]
@@ -28,7 +26,7 @@
   + [[Guard Role|Bank-Guard Role]]
   + [[Teller Role|Bank-Teller Role]]
   + [[Master Teller Role|Bank-Master-Teller-Role]]
-+ [[Transportation Interaction Diagram|Transportation-Interaction-Diagram]]
-  + [[Bus Dispatch "Agent"|Transportation-Bus-Dispatch]]
-  + [[Bus Rider Role|Transportation-Bus-Rider-Role]]
++ [[Transportation Interaction Diagram|TransportationBus-Interaction-Diagram]]
+  + [[TransportationBus|TransportationBus]]
+  + [[CommuterRole|CommuterRole]]
 + [[Party Interaction Diagram|Party Interaction Diagram]]
