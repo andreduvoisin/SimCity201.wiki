@@ -1,3 +1,8 @@
+Extended by
++ [[HousingLandlordRole|HousingLandlordRole]]
++ [[HousingOwnerRole|HousingOwnerRole]]
++ [[HousingRenterRole|HousingRenterRole]]
+
 ###Data
 ```
 boolean Hungry;
