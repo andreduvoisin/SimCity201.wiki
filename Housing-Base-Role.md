@@ -1,33 +1,40 @@
 ###Data
-    
-    boolean mHungry
-    boolean mTimeToMaintain
-    boolean mTimeToCheckRent
-    CityHouse mHouse
+```
+boolean Hungry;
+boolean TimeToMaintain;
+boolean TimeToCheckRent;
+House House;
+```
 
 ###Messages
+```
+msgTimeToCheckRent() {
+    TimeToCheckRent = true;
+}
 
-    msgTimeToCheckRent()
-        mTimeToCheckRent = true;
+msgTimeToMaintain() {
+    TimeToMaintain = true;
+}
 
-    msgTimeToMaintain()
-        mTimeToMaintain = true;
-
-    msgEatAtHome()
-        mHuntry = true;
+msgEatAtHome() {
+    Hungry = true;
+}
+```
 
 ###Scheduler
-
-    Each role that extends Housing Base Role implements its own scheduler
+```
+Each role that extends Housing Base Role implements its own scheduler
+```
 
 ###Actions
+```
+EatAtHome() {
+    gui.DoCookAndEatFood();
+    gui.DoGoRelax();
+}
 
-    EatAtHome()
-        DoCookAndEatFood() //GUI animation
-        DoGoRelax() //GUI Animation
-
-    Maintain()
-        DoMaintainHouse() //GUI animation
-        DoGoRelax() //GUI Animation
-
-    
+Maintain() {
+    gui.DoMaintainHouse();
+    gui.DoGoRelax();
+}
+```
