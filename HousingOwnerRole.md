@@ -1,10 +1,10 @@
 Extends [[HousingBaseRole|HousingBaseRole]]
 
 ###Data
-> All data from Housing Base Role
+> All data from HousingBaseRole
 
 ###Messaging
-> All messages from Housing Base Role
+> All messages from HousingBaseRole
 
 ###Scheduler
 ```
@@ -19,4 +19,4 @@ else if (TimeToMaintain) {
 ```
 
 ###Actions
-> All actions from Housing Base Role
+> All actions from HousingBaseRole
