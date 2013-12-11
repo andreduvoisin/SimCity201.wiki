@@ -1,6 +1,3 @@
-See also:
-+ [[TransportationBusStop|TransportationBusStop]]
-
 ###Data
 ```
 ArrayList<TransportationBusStop> BusStops;
@@ -61,3 +58,9 @@ AdvanceToNextStop() {
     gui.DoAdvanceToNextStop();
 }
 ```
+
+###Additional Classes
+```
+class TransportationBusStop {
+    ArrayList<TransportationRider> WaitingPeople;
+}
