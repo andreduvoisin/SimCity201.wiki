@@ -3,24 +3,26 @@
 List<MarketOrder> mDeliveries;
 enum DeliveryTruckStatus {READY, DELIVERING, WAITING}
 DeliveryTruckStatus mStatus;
+int mMarketID;
+boolean atMarket = true;
 ```
 
 ##Messages
 ```
 msgDeliverOrderToCook(Order o) {
 	mDeliveries.add(o);
-	o.mEvent = EnumOrderEvent.TOLD_TO_DELIVER;
+	o.mEvent =TOLD_TO_DELIVER;
 }
 
 msgAnimationAtRestaurant(Order o) {
 	for(MarketOrder d : mDeliveries) {
-			if(d.mRestaurantNumber == n)
-			d.mEvent = EnumOrderEvent.READY_TO_DELIVER;
+			if d.mRestaurantNumber = n:
+				d.mEvent =READY_TO_DELIVER;
 		}
 }
 
 msgAnimationAtMarket() {
-	mStatus = EnumDeliveryTruckStatus.Ready;
+	mStatus = Ready;
 }
 ```
 
@@ -47,7 +49,37 @@ goToDeliverOrder(Order o) {
 
 deliverOrder(Order o) {
 	o.mPersonRole.msgHereIsCookOrder(o);
+	o.mStatus = FULFILLING;
 	mDeliveries.remove(o);
+}
+
+void pickUpOrdersFromMarket() {
+	DoGoToMarket();
+	
+	for(MarketOrder o : mPendingDeliveries) {
+		mDeliveries.add(o);
+	}
+	mPendingDeliveries.clear();
+}
+
+void DoGoToRestaurant(int n) {
+	atMarket = false;
+	if mPerson instanceof PersonAgent:
+		Location location = ContactList.cRESTAURANT_LOCATIONS.get(n);
+		PersonAgent p = mPerson;
+}
+	
+void DoGoToMarket() {
+	atMarket = true;
+		if mPerson  is an instance of PersonAgent:
+			Location location = null;
+		if mMarketID = 0:
+			location = ContactList.cMARKET1_LOCATION;
+		else
+			location = ContactList.cMARKET2_LOCATION;
+		PersonAgent p =  mPerson;
+		
+	}
 }
 
 notifyCashier() {

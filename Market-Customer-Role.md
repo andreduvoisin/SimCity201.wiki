@@ -9,7 +9,7 @@ List<MarketOrder> mOrders;
 List<MarketInvoice> mInvoices;
 
 Cashier mCashier;
-
+int mMarketID;
 int mMarketToOrderFrom = 0; //TODO: use for market switching % Market.getNumMarkets
 ```
 
@@ -18,11 +18,11 @@ int mMarketToOrderFrom = 0; //TODO: use for market switching % Market.getNumMark
 	void msgInvoiceToPerson(Map<EnumItemType, Integer> cannotFulfill, MarketInvoice invoice){
 		mInvoices.add(invoice);
 		mCannotFulfill = cannotFulfill;
-		invoice.mOrder.mEvent = EnumOrderEvent.RECEIVED_INVOICE;
+		invoice.mOrder.mEvent = RECEIVED_INVOICE;
 	}
 
 	void msgHereIsCustomerOrder(Order order){
-		order.mEvent = EnumOrderEvent.RECEIVED_ORDER;
+		order.mEvent = RECEIVED_ORDER;
 	}
 ```
 
@@ -32,35 +32,27 @@ boolean pickAndExecuteAnAction(){
 
 	/for(MarketInvoice invoice : mInvoices) {
 			MarketOrder order = invoice.mOrder;
-			if(order.mStatus == EnumOrderStatus.PAYING && order.mEvent == EnumOrderEvent.RECEIVED_INVOICE) {
-				order.mStatus = EnumOrderStatus.PAID;
+			if order.mStatus = PAYING && order.mEvent = RECEIVED_INVOICE: 
+				order.mStatus = PAID;
 				payAndProcessOrder(invoice);
-				return true;
-			}
+			
 		}
 		for(MarketOrder order : mOrders) {
-			if(order.mStatus == EnumOrderStatus.FULFILLING && order.mEvent == EnumOrderEvent.RECEIVED_ORDER) {
-				order.mStatus = EnumOrderStatus.DONE;
+			if order.mStatus = FULFILLING && order.mEvent = RECEIVED_ORDER:
+				order.mStatus = ]DONE;
 				completeOrder(order);
-				return true;
-			}
 		}
 		for(MarketOrder order : mOrders) {
-			if(order.mStatus == EnumOrderStatus.CARTED) {
-				order.mStatus = EnumOrderStatus.PLACED;
+			iforder.mStatus = CARTED:
+				order.mStatus = PLACED;
 				placeOrder(order);
-				return true;
-			}
 		}
 		//check efficiency of method
 		for(EnumItemType iType : mItemsDesired.keySet()) {
-			if(mItemsDesired.get(iType) != 0) {
+			if mItemsDesired.get(iType) != 0:
 				createOrder();
-				return true;
-			}
 		}
-
-		return false;
+}
 ```
 
 ##Actions
@@ -76,13 +68,12 @@ void CreateOrder(){
 }
 
 void placeOrder(Order order){
-	DoGoToMarket();
 	mCashier.msgOrderPlacement(order);
 }
 
 void payAndProcessOrder(Order order){
 	invoice.mPayment += invoice.mTotal;
-		ContactList.SendPayment(mPerson.getSSN(), invoice.mMarketBankNumber, invoice.mPayment);
+		ContactList.SendPayment(mPerson.SSN, invoice.mMarketBankNumber, invoice.mPayment);
 		
 		for(EnumItemType item : mCannotFulfill.keySet()) {
 			mItemsDesired.put(item, mItemsDesired.get(item)+mCannotFulfill.get(item));
@@ -90,7 +81,6 @@ void payAndProcessOrder(Order order){
 		
 		mCashier.msgPayingForOrder(invoice);
 		mInvoices.remove(invoice);
-		DoWaitForOrder();
 }
 
 void completeOrder(Order order){
@@ -98,5 +88,18 @@ void completeOrder(Order order){
 			mItemInventory.put(item, mItemInventory.get(item)+order.mItems.get(item));
 		}
 		DoLeaveMarket();
+}
+
+void DoLeaveMarket() {
+	mGui.DoLeaveMarket();
+	try {
+		inTransit.acquire();
+	}
+	catch (InterruptedException e) {
+		e.printStackTrace();
+	}
+		
+	mPerson.msgRoleFinished();
+	mPerson.assignNextEvent();
 }
 ```

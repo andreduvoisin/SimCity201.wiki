@@ -6,25 +6,24 @@ Map<EnumItemType, Integer> mInventory;
 List<MarketWorker> mWorkers;
 static int mWorkerIndex;
 int mBankAccount;
+int mMarketID;
+MarketCashierGui mGui;
 
 List<MarketOrder> mOrders;
 List<MarketInvoice> mInvoices;
-List<MarketDeliveryTruck> mDeliveryTrucks;
+MarketDeliveryTruck mDeliveryTruck;
 ```
 
 ##Messages
 ```
 msgOrderPlacement(MarketOrder order){
 	mOrders.add(order);
-	order.mEvent = EnumOrderEvent.ORDER_PLACED;
-	stateChanged();
+	order.mEvent = ORDER_PLACED;
 }
 
 msgPayingForOrder(MarketInvoice invoice){
-	if (invoice.mTotal == invoice.mPayment){
-		invoice.mOrder.mEvent = EnumOrderEvent.ORDER_PAID;
-	}
-	stateChanged();
+	if invoice.mTotal = invoice.mPayment:
+		invoice.mOrder.mEvent = ORDER_PAID;
 }
 ```
 
@@ -33,24 +32,23 @@ msgPayingForOrder(MarketInvoice invoice){
 boolean pickAndExecuteAnAction(){
 	
 	//notify customer if an order has been placed
-	if (mOrders.size() > 0){
+	if mOrders.size > 0:
 		for (MarketOrder iOrder : mOrders){
-			if ((iOrder.mStatus == EnumOrderStatus.PLACED) && (iOrder.mEvent == EnumOrderEvent.ORDER_PLACED)){
+			if iOrder.mStatus = PLACED) && iOrder.mEvent = ORDER_PLACED:
 				iOrder.mStatus = EnumOrderStatus.PAYING;
 				processOrderAndNotifyPerson(iOrder);
-				return true;
-			}
-                }
-                for (MarketOrder iOrder : mOrders) {
-			if ((iOrder.mStatus == EnumOrderStatus.PAID) && (iOrder.mEvent == EnumOrderEvent.ORDER_PAID)){
+		}		
+			
+                
+        for (MarketOrder iOrder : mOrders) {
+			if iOrder.mStatus = PAID && iOrder.mEvent = ORDER_PAID:
 				iOrder.mStatus = EnumOrderStatus.ORDERING;
 				fulfillOrder(iOrder);
-				return true;
-			}
 		}
-	}	
+		
+		
 }
-```
+``
 
 ##Actions
 ```
@@ -60,14 +58,14 @@ void processOrderAndNotifyPerson(MarketOrder order){
 
 	//set cost
 	for (EnumItemType item : order.mItems.keySet()){
-		if( mInventory.get(item) < order.mItems.get(item) ) {
+		if mInventory.item < order.mItems.item:
 			cannotFulfill.put(item, order.mItems.get(item) - mInventory.get(item) );
 			mInventory.put(item, 0);
 			cost += getPrice(item) * mInventory.get(item)
-		else {
+		else:
 			mInventory.put(item, mInventory.get(item) - order.mItems.get(item) )
 			cost += getPrice(item) * order.mItems.get(item)
-		}
+		
 		
 		Role personRole = order.mPersonRole;
 		MarketInvoice invoice = new MarketInvoice(order, cost, mBankAccount);
