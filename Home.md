@@ -11,7 +11,7 @@
   + [[HousingLandlordRole|HousingLandlordRole]]
   + [[HousingOwnerRole|HousingOwnerRole]]
   + [[HousingRenterRole|HousingRenterRole]]
-+ [[Restaurant Base Interface|Restaurant-Base-Interface]]
++ Restaurant Roles
   + [[Restaurant Cashier Role|Restaurant-Cashier-Role]]
   + [[Restaurant Cook Role|Restaurant-Cook-Role]]
   + [[Restaurant Customer Role|Restaurant-Customer-Role]]
