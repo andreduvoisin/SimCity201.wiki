@@ -23,7 +23,7 @@ msgEatAtHome() {
 
 ###Scheduler
 ```
-Each role that extends Housing Base Role implements its own scheduler
+Each role that extends HousingBaseRole implements its own scheduler
 ```
 
 ###Actions
