@@ -61,3 +61,11 @@ GoToDestination() {
     Person.gui.DoGoToDestination(Destination);
     CurrentLocation = Destination;
 ```
+
+###Additional Classes
+```
+class Location {
+    int mX;
+    int mY;
+    // with various accessors
+}
