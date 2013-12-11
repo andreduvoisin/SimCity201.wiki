@@ -9,7 +9,7 @@ setRestaurant(int restaurantID) {
     this.RestaurantID = restaurantID;
     switch (RestaurantID) {
         // See RestaurantBaseRole for values of X
-        case X: // chase
+        case X:
             subRole = new TeamMemberXCustomerRole(super.mPerson);
             TeamMemberXRestaurant.addPerson(subRole);
     }
