@@ -1,6 +1,7 @@
 Extends [[HousingBaseRole|HousingBaseRole]]
 
-###Data
+### Data
+
 ```
 Person person;
 List<Renter> RenterList;
@@ -10,12 +11,13 @@ int MinSSN;
 enum RenterState{ Initial, ApplyingForHousing, RentPaid, OwesRent, RentOverdue };
 ```
 
-###Messages
+### Messages
+
 ```
 msgIWouldLikeToLiveHere(HousingRenter r, double cash, int SSN) {
     RenterList.add(new MyRenter(r, cash, SSN)); // Initial state is ApplyingForHousing
 }
- 
+
 msgHereIsPayment(int SSN, double paymentAmt) {
     person.setCash(person.getCash() + paymentAmt);
     MyRenter r = FindRenter(SSN);
@@ -23,7 +25,8 @@ msgHereIsPayment(int SSN, double paymentAmt) {
 }
 ```
 
-###Scheduler
+### Scheduler
+
 ```
 if (TimeToCheckRent and RenterList.size() > 0) {
     TimeToCheckRent = false;
@@ -42,7 +45,8 @@ else if (mTimeToMaintain) {
 }
 ```
 
-###Actions
+### Actions
+
 ```
 CollectRent() {
     for (MyRenter renter in RenterList) {
@@ -85,28 +89,29 @@ ReviewApplicant(Renter r) {
 
 GiveRentDueNotice(MyRenter r) {
     r.state = OwesRent;
-    r.Renter.msgRentDue(Person.getSSN(), r.House.Rent); 
+    r.Renter.msgRentDue(Person.getSSN(), r.House.Rent);
 }
 
 GiveRentOverdueNotice(MyRenter r) {
     r.state = RentOverdue;
-    r.Renter.msgRentDue(mPerson.getSSN(), r.House.Rent); 
+    r.Renter.msgRentDue(mPerson.getSSN(), r.House.Rent);
 }
 
 GiveEvictionNotice(MyRenter r) {
-    r.Renter.msgEviction(); 
-    HousesList.get(r.house).occupant = null 
-    RenterList.remove(r); 
+    r.Renter.msgEviction();
+    HousesList.get(r.house).occupant = null
+    RenterList.remove(r);
 }
 ```
 
-###Additional Classes
+### Additional Classes
+
 ```
 class MyRenter {
     HousingRenter mRenter;
     RenterState State;
     double Cash;
-    int SSN; 
-    CityHouse House; 
+    int SSN;
+    CityHouse House;
 }
 ```

@@ -1,12 +1,12 @@
-###Data
+### Data
 
     //All data from Housing Base Role
 
-###Messaging
+### Messaging
 
     //All messages from Housing Base Role
 
-###Scheduler
+### Scheduler
 
     if (mHungry)
         mHungry = false;
@@ -16,6 +16,6 @@
         mTimeToMaintain = false;
         Maintain();
 
-###Actions
+### Actions
 
     //All actions from Housing Base Role

@@ -1,6 +1,7 @@
 Implements [[RestaurantBaseInterface|RestaurantBaseInterface]]
 
-###Data
+### Data
+
 > See RestaurantBaseInterface
 
 ```
@@ -14,7 +15,8 @@ int BaseNeed = 5;
 MarketCashier MarketCashier;
 ```
 
-###Messages
+### Messages
+
 ```
 msgCannotFulfillItems(MarketOrder o, Map<EnumItemType,Integer> cannotFulfill) {
     CannotFulfill = cannotFulfill;
@@ -31,7 +33,8 @@ msgHereIsCookOrder(MarketOrder o) {
 }
 ```
 
-###Scheduler
+### Scheduler
+
 ```
 marketPickAndExecuteAnAction() {
     for (MarketInvoice invoice : Invoices) {
@@ -64,7 +67,8 @@ marketPickAndExecuteAnAction() {
 }
 ```
 
-###Actions
+### Actions
+
 ```
 createOrder() {
     Map<ItemType,Integer> items = new HashMap<ItemType,Integer>();
@@ -95,7 +99,7 @@ placeOrder(MarketOrder o) {
     restaurantCashier.msgPlacedMarketOrder(o, MarketCashier);
 }
 
-processOrder(MarketInvoice i) {   
+processOrder(MarketInvoice i) {
     for (ItemType item : CannotFulfill.keySet()) {
         ItemsDesired.put(item, ItemsDesired.get(item)+CannotFulfill.get(item));
         HasCreatedOrder.put(item, false);

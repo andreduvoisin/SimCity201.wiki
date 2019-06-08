@@ -1,18 +1,22 @@
-###Data
+### Data
+
 ```
 Role subRole;
 int restaurantID;
 ```
 
 Implemented by
-+ [[RestaurantCashierRole|RestaurantCashierRole]]
-+ [[RestaurantCookRole|RestaurantCookRole]]
-+ [[RestaurantCustomerRole|RestaurantCustomerRole]]
-+ [[RestaurantHostRole|RestaurantHostRole]]
-+ [[RestaurantWaiterRole|RestaurantWaiterRole]]
 
-###Main Method
+- [[RestaurantCashierRole|RestaurantCashierRole]]
+- [[RestaurantCookRole|RestaurantCookRole]]
+- [[RestaurantCustomerRole|RestaurantCustomerRole]]
+- [[RestaurantHostRole|RestaurantHostRole]]
+- [[RestaurantWaiterRole|RestaurantWaiterRole]]
+
+### Main Method
+
 An appropriate Role from the appropriate Restaurant is assigned.
+
 ```
 setRestaurant(int restaurantID) {
     switch (restaurantID) {

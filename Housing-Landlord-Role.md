@@ -1,47 +1,44 @@
-###Data
- 
+### Data
+
     PersonAgent mPerson
     List<Renter> mRenterList;
     List<House> mHousesList
     int mMinCash;
     int mMinSSN;
     EnumRenterState{Initial, ApplyingForHousing, RentPaid, OwesRent, RentOverdue};
-    
+
     //Additional data from Housing Base Role
-    
+
     Class Renter(){
             HousingRenter mRenter;
             EnumRenterState mState;
             double mCash;
-            int SSN; 
-            CityHouse mHouse; 
+            int SSN;
+            CityHouse mHouse;
     }
- 
- 
-###Messages
+
+### Messages
 
     msgIWouldLikeToLiveHere(HousingRenter r, double cash, int SSN){
         RenterList.add(new MyRenter(r, cash, SSN));
         //Initial state is ApplyingForHousing
     }
- 
+
     msgHereIsPayment(int SSN, double paymentAmt){
         mPerson.setCash(mPerson.getCash() + paymentAmt);
         MyRenter r = FindRenter(SSN);
         r.mState = EnumRenterState.RentPaid;
     }
 
- 
- 
-###Scheduler
+### Scheduler
 
-    if(mTimeToCheckRent and mRenterList.size > 0) 
+    if(mTimeToCheckRent and mRenterList.size > 0)
         mTimeToCheckRent = false;
         return true;
 
-    If there exists Renter r in RenterList such that r.state = ApplyingForHousing then 
+    If there exists Renter r in RenterList such that r.state = ApplyingForHousing then
         ReviewApplicant(r);
- 
+
     if(mHungry)
         mHungry = false;
         EatAtHome();
@@ -50,7 +47,7 @@
         mTimeToMaintain = false;
         Maintain();
 
-###Actions
+### Actions
 
     CollectRent() {
         For MyRenter renter in mRenterList
@@ -81,17 +78,16 @@
 
     GiveRentDueNotice(MyRenter r){
         r.state = OwesRent;
-        r.mRenter.msgRentDue(mPerson.getSSN(), r.mHouse.mRent); 
+        r.mRenter.msgRentDue(mPerson.getSSN(), r.mHouse.mRent);
     }
 
     GiveRentOverdueNotice(MyRenter r){
         r.state = RentOverdue
-        r.mRenter.msgRentDue(mPerson.getSSN(), r.mHouse.mRent); 
+        r.mRenter.msgRentDue(mPerson.getSSN(), r.mHouse.mRent);
     }
 
     GiveEvictionNotice(MyRenter r){
-        r.mRenter.msgEviction(); 
-        mHousesList.get(r.house).occupant = null 
-        mRenterList.remove(r); 
+        r.mRenter.msgEviction();
+        mHousesList.get(r.house).occupant = null
+        mRenterList.remove(r);
     }
-

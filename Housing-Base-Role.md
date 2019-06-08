@@ -1,11 +1,11 @@
-###Data
-    
+### Data
+
     boolean mHungry
     boolean mTimeToMaintain
     boolean mTimeToCheckRent
     CityHouse mHouse
 
-###Messages
+### Messages
 
     msgTimeToCheckRent()
         mTimeToCheckRent = true;
@@ -16,11 +16,11 @@
     msgEatAtHome()
         mHuntry = true;
 
-###Scheduler
+### Scheduler
 
     Each role that extends Housing Base Role implements its own scheduler
 
-###Actions
+### Actions
 
     EatAtHome()
         DoCookAndEatFood() //GUI animation
@@ -29,5 +29,3 @@
     Maintain()
         DoMaintainHouse() //GUI animation
         DoGoRelax() //GUI Animation
-
-    

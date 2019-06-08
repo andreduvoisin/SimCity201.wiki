@@ -1,9 +1,11 @@
 Extended by
-+ [[HousingLandlordRole|HousingLandlordRole]]
-+ [[HousingOwnerRole|HousingOwnerRole]]
-+ [[HousingRenterRole|HousingRenterRole]]
 
-###Data
+- [[HousingLandlordRole|HousingLandlordRole]]
+- [[HousingOwnerRole|HousingOwnerRole]]
+- [[HousingRenterRole|HousingRenterRole]]
+
+### Data
+
 ```
 boolean Hungry;
 boolean TimeToMaintain;
@@ -11,7 +13,8 @@ boolean TimeToCheckRent;
 House House;
 ```
 
-###Messages
+### Messages
+
 ```
 msgTimeToCheckRent() {
     TimeToCheckRent = true;
@@ -26,10 +29,12 @@ msgEatAtHome() {
 }
 ```
 
-###Scheduler
+### Scheduler
+
 > Each role that extends HousingBaseRole implements its own scheduler
 
-###Actions
+### Actions
+
 ```
 EatAtHome() {
     gui.DoCookAndEatFood();

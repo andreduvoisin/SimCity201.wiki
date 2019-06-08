@@ -1,9 +1,11 @@
-##Data
+## Data
+
 ```
 List<MarketOrder> mOrders;
 ```
 
-##Messages
+## Messages
+
 ```
 msgFulfillOrder(MarketOrder o) {
 	mOrders.add(o);
@@ -18,7 +20,8 @@ msgOrderFulfilled(MarketOrder o) {				//from animation
 }
 ```
 
-##Scheduler
+## Scheduler
+
 ```
 if ∃ order in mOrders ∈ order.mStatus = PAID & order.mEvent = ORDER_PAID
 	then o.mStatus = ORDERING;
@@ -32,7 +35,8 @@ if ∃ order in mOrders ∈ order.mStatus = ORDERING & order.mEvent = TOLD_TO_SE
 DoGoToHomePosition();
 ```
 
-##Actions
+## Actions
+
 ```
 processOrder(MarketOrder o) {
 	DoFulfillOrder(o);						//animation call

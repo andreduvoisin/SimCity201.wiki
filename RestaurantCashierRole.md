@@ -1,10 +1,13 @@
 Implements [[RestaurantBaseInterface|RestaurantBaseInterface]]
 
-###Data
+### Data
+
 > See RestaurantBaseInterface
 
-###Messages
+### Messages
+
 Each Restaurant's cashiers interact with the same two markets; each cashier sends and receives the same messages.
+
 ```
 msgPlacedMarketOrder(MarketOrder o, MarketCashier c) {
     MarketBills.add(new MarketBill(o, c);
@@ -19,8 +22,10 @@ msgInvoiceToPerson(Map<EnumItemType, Integer> cannotFulfill, MarketInvoice invoi
 }
 ```
 
-###Scheduler
+### Scheduler
+
 Each Restaurant's cashiers pay the Market cashiers; there is a dedicated scheduler to handle this.
+
 ```
 marketPickAndExecuteAnAction() {
     for (MarketBill b : mMarketBills) {
@@ -32,7 +37,8 @@ marketPickAndExecuteAnAction() {
 }
 ```
 
-###Actions
+### Actions
+
 ```
 void verifyAndPayMarketInvoice(MarketBill b) {
     MarketOrder o = b.Order;

@@ -1,6 +1,7 @@
 Extends [[HousingBaseRole|HousingBaseRole]]
 
-###Data
+### Data
+
 ```
 enum BillState { Pending, Paid }
 PersonAgent person;
@@ -10,7 +11,8 @@ Boolean TimeToMaintain = false;
 List<Bill> Bills;
 ```
 
-###Messages
+### Messages
+
 ```
 msgApplicationAccepted(House newHouse) {
     House = newHouse;
@@ -27,14 +29,15 @@ msgRentDue(int landlordSSN, double total) {
 msgOverdueNotice(int landlordSSN, double total) {
         Bills.add(new Bill(landlordSSN, total));
 }
-    
+
 msgEviction() {
     House = null;
     DoLeaveHouse();
 }
 ```
 
-###Scheduler
+### Scheduler
+
 ```
 if (requestHousing) {
     requestHousing = false;
@@ -55,20 +58,23 @@ else if (TimeToMaintain) {
 }
 ```
 
-###Actions
+### Actions
+
 ```
 RequestHousing() {
     myLandLord.msgIWouldLikeToLiveHere(this, person.getCash(), person.getSSN());
 }
 
 PayBill(Bill b) {
-    person.bank.msgSendPayment(person.getSSN(), b.mLandLordSSN, b.amt); 
+    person.bank.msgSendPayment(person.getSSN(), b.mLandLordSSN, b.amt);
     Bills.remove(b);
 }
 ```
+
 > `Maintain()` and `EatFood()` in HousingBaseRole
 
-###Additional Classes
+### Additional Classes
+
 ```
 class Bill {
     int LandLordSSN;

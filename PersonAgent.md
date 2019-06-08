@@ -1,5 +1,7 @@
 ## PersonAgent extends Agent implements Person
+
 ### Data
+
 ```
 //Static Data//
 int sSSN;
@@ -34,7 +36,9 @@ BankMasterTellerRole mMasterTeller;
 Semaphore semAnimationDone;
 Boolean mRoleFinished;
 ```
+
 ### Messages
+
 ```
 msgTimeShift(){
   mRoleFinished = true;
@@ -69,7 +73,9 @@ msgOverdrawnAccount(double loan){
   mLoan += loan;
 }
 ```
+
 ### Scheduler
+
 ```
 if mRoleFinished and !mAtJob:
   iterate through mEvents:
@@ -82,7 +88,9 @@ for roles in mRoles:
     role.pickAndExecuteAnAction();
     return true;
 ```
+
 ### Actions
+
 ```
 processEvent(Event event){
   mAtJob = false;
@@ -181,7 +189,9 @@ invokeMaintainence(){
   mJobRole.msgTimeToMaintain;
 }
 ```
+
 ### Utilities
+
 ```
 public void addRole(Role r) {
 	roles.add(r);

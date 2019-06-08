@@ -1,9 +1,11 @@
 Implements [[RestaurantBaseInterface|RestaurantBaseInterface]]
 
-###Data
+### Data
+
 > See RestaurantBaseInterface
 
-###Main Method
+### Main Method
+
 ```
 public void setPerson(Person person) {
     switch (RestaurantID) {

@@ -1,4 +1,5 @@
-##Data
+## Data
+
 ```
 List<MarketOrder> mDeliveries;
 enum DeliveryTruckStatus {READY, DELIVERING, WAITING}
@@ -7,7 +8,8 @@ int mMarketID;
 boolean atMarket = true;
 ```
 
-##Messages
+## Messages
+
 ```
 msgDeliverOrderToCook(Order o) {
 	mDeliveries.add(o);
@@ -26,7 +28,8 @@ msgAnimationAtMarket() {
 }
 ```
 
-##Scheduler
+## Scheduler
+
 ```
 if ∃ delivery in mDeliveries ∈ delivery.mStatus = BEING_DELIVERED & delivery.mEvent = READY_TO_DELIVER
 	delivery.mStatus = FULFILLING;
@@ -41,7 +44,8 @@ else
 	DoGoToMarket();
 ```
 
-##Actions
+## Actions
+
 ```
 goToDeliverOrder(Order o) {
 	DoGoToRestaurant(o.mRestaurantNumber);	//animation call
@@ -55,7 +59,7 @@ deliverOrder(Order o) {
 
 void pickUpOrdersFromMarket() {
 	DoGoToMarket();
-	
+
 	for(MarketOrder o : mPendingDeliveries) {
 		mDeliveries.add(o);
 	}
@@ -68,7 +72,7 @@ void DoGoToRestaurant(int n) {
 		Location location = ContactList.cRESTAURANT_LOCATIONS.get(n);
 		PersonAgent p = mPerson;
 }
-	
+
 void DoGoToMarket() {
 	atMarket = true;
 		if mPerson  is an instance of PersonAgent:
@@ -78,7 +82,7 @@ void DoGoToMarket() {
 		else
 			location = ContactList.cMARKET2_LOCATION;
 		PersonAgent p =  mPerson;
-		
+
 	}
 }
 

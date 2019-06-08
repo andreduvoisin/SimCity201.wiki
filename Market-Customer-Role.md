@@ -1,4 +1,5 @@
-##Data
+## Data
+
 ```
 //mCash inherited from Person
 Map<EnumItemType, Integer> mItemInventory; //personal inventory
@@ -13,7 +14,8 @@ int mMarketID;
 int mMarketToOrderFrom = 0; //TODO: use for market switching % Market.getNumMarkets
 ```
 
-##Messages
+## Messages
+
 ```
 	void msgInvoiceToPerson(Map<EnumItemType, Integer> cannotFulfill, MarketInvoice invoice){
 		mInvoices.add(invoice);
@@ -26,16 +28,17 @@ int mMarketToOrderFrom = 0; //TODO: use for market switching % Market.getNumMark
 	}
 ```
 
-##Scheduler
+## Scheduler
+
 ```
 boolean pickAndExecuteAnAction(){
 
 	/for(MarketInvoice invoice : mInvoices) {
 			MarketOrder order = invoice.mOrder;
-			if order.mStatus = PAYING && order.mEvent = RECEIVED_INVOICE: 
+			if order.mStatus = PAYING && order.mEvent = RECEIVED_INVOICE:
 				order.mStatus = PAID;
 				payAndProcessOrder(invoice);
-			
+
 		}
 		for(MarketOrder order : mOrders) {
 			if order.mStatus = FULFILLING && order.mEvent = RECEIVED_ORDER:
@@ -55,7 +58,8 @@ boolean pickAndExecuteAnAction(){
 }
 ```
 
-##Actions
+## Actions
+
 ```
 void CreateOrder(){
 	HashMap<EnumItemType,Integer> items = new HashMap<EnumItemType,Integer>();
@@ -63,7 +67,7 @@ void CreateOrder(){
 			items.put(iItemType,mItemsDesired.get(iItemType));
 			mItemsDesired.put(iItemType,0);
 		}
-	MarketOrder order = new MarketOrder(items, this);		
+	MarketOrder order = new MarketOrder(items, this);
 	mOrders.add(order);
 }
 
@@ -74,11 +78,11 @@ void placeOrder(Order order){
 void payAndProcessOrder(Order order){
 	invoice.mPayment += invoice.mTotal;
 		ContactList.SendPayment(mPerson.SSN, invoice.mMarketBankNumber, invoice.mPayment);
-		
+
 		for(EnumItemType item : mCannotFulfill.keySet()) {
 			mItemsDesired.put(item, mItemsDesired.get(item)+mCannotFulfill.get(item));
 		}
-		
+
 		mCashier.msgPayingForOrder(invoice);
 		mInvoices.remove(invoice);
 }
@@ -98,7 +102,7 @@ void DoLeaveMarket() {
 	catch (InterruptedException e) {
 		e.printStackTrace();
 	}
-		
+
 	mPerson.msgRoleFinished();
 	mPerson.assignNextEvent();
 }

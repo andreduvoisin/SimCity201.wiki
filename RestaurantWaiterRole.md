@@ -1,13 +1,15 @@
 Implements [[RestaurantBaseInterface|RestaurantBaseInterface]]
 
-###Data
+### Data
+
 > See RestaurantBaseInterface
 
 ```
 int WaiterType;  // Normal (1) or shared (0)
 ```
 
-###Main Method
+### Main Method
+
 ```
 setPerson(Person person) {
     switch (RestaurantID) {

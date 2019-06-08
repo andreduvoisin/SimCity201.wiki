@@ -1,12 +1,15 @@
 Extends [[HousingBaseRole|HousingBaseRole]]
 
-###Data
+### Data
+
 > All data from HousingBaseRole
 
-###Messaging
+### Messaging
+
 > All messages from HousingBaseRole
 
-###Scheduler
+### Scheduler
+
 ```
 if (Hungry) {
     Hungry = false;
@@ -18,5 +21,6 @@ else if (TimeToMaintain) {
 }
 ```
 
-###Actions
+### Actions
+
 > All actions from HousingBaseRole

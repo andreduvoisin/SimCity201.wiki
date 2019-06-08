@@ -1,9 +1,11 @@
 Implements [[RestaurantBaseInterface|RestaurantBaseInterface]]
 
-###Data
+### Data
+
 > See RestaurantBaseInterface
 
-###Main Method
+### Main Method
+
 ```
 setRestaurant(int restaurantID) {
     this.RestaurantID = restaurantID;

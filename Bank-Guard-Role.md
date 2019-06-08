@@ -1,5 +1,7 @@
 ### BankGuardRole extends BaseRole implements BankGuard
+
 ### Data
+
 ```
 Map  <BankTeller, Boolean> tellers;
 List <BankCustomer> customers;
@@ -10,6 +12,7 @@ BankGuardGui mGUI;
 ```
 
 ### Messages
+
 ```
 
 msgNeedService(Customer c){
@@ -32,6 +35,7 @@ msgOffWork(BankTeller t){
 ```
 
 ### Scheduler
+
 ```
 if there exists a c in criminals:
 	killRobber(c);
@@ -44,6 +48,7 @@ there exists a t in tellers such that t.available:
 ```
 
 ### Actions
+
 ```
 killRobber(Customer c){
 	//GUI Interactions

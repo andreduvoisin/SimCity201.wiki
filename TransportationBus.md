@@ -1,4 +1,5 @@
-###Data
+### Data
+
 ```
 ArrayList<TransportationBusStop> BusStops;
 ArrayList<TransportationRider> Riders;
@@ -8,7 +9,8 @@ State state = ReadyToBoard;
 CityBus gui;
 ```
 
-###Messages
+### Messages
+
 ```
 msgGuiArrivedAtStop() {
     CurrentStop = (CurrentStop + 1) % BusStops.size();
@@ -29,7 +31,8 @@ msgImOff(TransportationRider r) {
 }
 ```
 
-###Scheduler
+### Scheduler
+
 ```
 if (state == ReadyToUnload)
     TellRidersToGetOff();
@@ -39,7 +42,8 @@ else if (state == ReadyToTravel)
     AdvanceToNextStop();
 ```
 
-###Actions
+### Actions
+
 ```
 TellRidersToGetOff() {
     for (TransportationRider r : Riders)
@@ -59,8 +63,10 @@ AdvanceToNextStop() {
 }
 ```
 
-###Additional Classes
+### Additional Classes
+
 ```
 class TransportationBusStop {
     ArrayList<TransportationRider> WaitingPeople;
 }
+```

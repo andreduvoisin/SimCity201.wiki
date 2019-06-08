@@ -1,4 +1,4 @@
-###Data
+### Data
 
     enum EnumBillState { Pending, Paid }
     PersonAgent me
@@ -12,7 +12,7 @@
     Boolean mTimeToMaintain = false;
     List<Bill> mBills
 
-###Messages
+### Messages
 
     msgApplicationAccepted(House newHouse)
         mHouse = newHouse
@@ -25,12 +25,12 @@
 
     msgOverdueNotice(int LandLordSSN, double total)
         mBills.add(new Bill(ssn, total))
-    
+
     msgEviction()
         mHouse = null
         DoLeaveHouse() //Some eviction animation
 
-###Scheduler
+### Scheduler
 
     if (mHouse!=null)
         If there exists a Bill b in bills such that b.status == Pending
@@ -43,15 +43,15 @@
         TimeToMaintain = false;
         Maintain()
 
-###Actions
+### Actions
 
     RequestHousing()
         myLandLord.msgIWouldLikeToLiveHere(this, mPerson.getCash(), mPerson.getSSN())
 
     PayBill(Bill b)
-        me.bank.msgSendPayment(mPerson.getSSN(), b.mLandLordSSN, b.amt); 
+        me.bank.msgSendPayment(mPerson.getSSN(), b.mLandLordSSN, b.amt);
         bills.remove(b)
 
     Maintain() // In Housing Base Role
-       
+
     EatFood() // In Housing Base Role

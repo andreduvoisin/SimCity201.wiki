@@ -1,4 +1,5 @@
-###Data
+### Data
+
 ```
 EnumMarketType mMarketType;
 Map<EnumItemType, Integer> mInventory;
@@ -13,7 +14,8 @@ List<MarketInvoice> mInvoices;
 MarketDeliveryTruck mDeliveryTruck;
 ```
 
-###Messages
+### Messages
+
 ```
 msgOrderPlacement(MarketOrder order){
 	mOrders.add(order);
@@ -26,30 +28,32 @@ msgPayingForOrder(MarketInvoice invoice){
 }
 ```
 
-###Scheduler
+### Scheduler
+
 ```
 boolean pickAndExecuteAnAction(){
-	
+
 	//notify customer if an order has been placed
 	if mOrders.size > 0:
 		for (MarketOrder iOrder : mOrders){
 			if iOrder.mStatus = PLACED) && iOrder.mEvent = ORDER_PLACED:
 				iOrder.mStatus = EnumOrderStatus.PAYING;
 				processOrderAndNotifyPerson(iOrder);
-		}		
-			
-                
+		}
+
+
         for (MarketOrder iOrder : mOrders) {
 			if iOrder.mStatus = PAID && iOrder.mEvent = ORDER_PAID:
 				iOrder.mStatus = EnumOrderStatus.ORDERING;
 				fulfillOrder(iOrder);
 		}
-		
-		
+
+
 }
 ```
 
-###Actions
+### Actions
+
 ```
 void processOrderAndNotifyPerson(MarketOrder order){
     Map<EnumItemType, Integer> cannotFulfill;
@@ -80,7 +84,7 @@ void processOrderAndNotifyPerson(MarketOrder order){
 }
 
 void fulfillOrder(Order order){
-	order.mWorker = mWorkers.get(mWorkerIndex++ % mNumWorkers); 
+	order.mWorker = mWorkers.get(mWorkerIndex++ % mNumWorkers);
 	order.mWorker.msgFulfillOrder(order);
 }
 ```

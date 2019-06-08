@@ -1,5 +1,7 @@
 ## BankTellerRole extends BaseRole implements BankTeller
+
 ### Data
+
 ```
 class BankAccount{
 	Person person;
@@ -28,7 +30,9 @@ BankMasterTeller msterTeller;
 Map <Integer, Integer> accountIndex;
 List <BankAccount> accounts;
 ```
+
 ### Messages
+
 ```
 msgDeposit(Customer c, int SSN, double amount){
 	customer.c = c;
@@ -70,7 +74,9 @@ msgLeaving(){
         guard.msgReadyToWork(this);
 }
 ```
+
 ### Scheduler
+
 ```
 if customer.state = deposit
 	deposit();
@@ -83,7 +89,9 @@ if customer.state = open;
 if customer.state = robbery
 	robbery();
 ```
+
 ### Actions
+
 ```
 deposit(){
 	customer account.balance += customer.amount;

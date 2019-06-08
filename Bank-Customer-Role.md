@@ -1,5 +1,7 @@
 ### BankCustomerRole extends BaseRole implements BankCustomer
+
 ### Data
+
 ```
 int mBankID;
 double transaction;
@@ -26,7 +28,7 @@ Teller teller;
 BankCustomerGui mGUI;
 int mTellerLocation = 0;
 Semaphore atLocation = new Semaphore(0, true);
-	
+
 Timer stay = new Timer();
 Boolean canLeave;
 
@@ -34,6 +36,7 @@ Boolean canLeave;
 ```
 
 ### Messages
+
 ```
 msgGoToTeller(Teller t){
 	this.teller = t;
@@ -62,6 +65,7 @@ msgStopRobber(){
 ```
 
 ### Scheduler
+
 ```
 if state = none && event = none:
 	waitInLine()
@@ -80,6 +84,7 @@ if state = teller && event = received:
 ```
 
 ### Actions
+
 ```
 waitInLine(){
 	guard.msgNeedService(this);
@@ -90,16 +95,16 @@ pickAction(){
 		amount = mActions.get(0).amount;
 		if action = Deposit:
 			mTeller.msgDeposit(this, mPerson.SSN, amount);
-		
+
 		elif action = Loan:
-			mTeller.msgLoan(this, mPerson.SSN, amount); 
-		
+			mTeller.msgLoan(this, mPerson.SSN, amount);
+
 		elif action = Payment:
 			mTeller.msgPayment(this, mPerson.SSN, amount);
-		
+
 		elif action = Open:
 			mTeller.msgOpen(this, mPerson.SSN, amount, mPerson);
-		
+
 		elif action = Robbery:
 			mTeller.msgRobbery(this, mPerson.SSN, amount);
 }
@@ -121,7 +126,7 @@ initiateTransaction(){
 	elif action = robbery:
 		teller.msgRobbery(this, SSN, amount);
 }
-		
+
 processTransaction(){
 	action = actions[0].key   (string)
 	*actions.remove(top)*
@@ -148,7 +153,7 @@ leave(){
          teller.msgLeaving();
 		 mTransactionAmount = -1;
 		 canLeave = false;
-		
+
 		mPerson.msgRoleFinished();
 		mPerson.assignNextEvent();
 }

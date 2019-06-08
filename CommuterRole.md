@@ -1,4 +1,5 @@
-###Data
+### Data
+
 ```
 Location Destination, CurrentLocation;
 int CurrentBusStop, DestinationBusStop;
@@ -8,7 +9,8 @@ State state;
 Person Person; // set in constructor
 ```
 
-###Messages
+### Messages
+
 ```
 msgAtBusStop(int currentStop, int destinationStop) {
     CurrentBusStop = currentStop;
@@ -25,7 +27,8 @@ msgAtStop(int busStop) {
 }
 ```
 
-###Scheduler
+### Scheduler
+
 ```
 if (state == atBusStop)
     NotifyBus();
@@ -38,7 +41,8 @@ else if (state == walking)
     state = noNewDestination;
 ```
 
-###Actions
+### Actions
+
 ```
 NotifyBus() {
     Bus.msgNeedARide(this, CurrentBusStop);
@@ -62,10 +66,12 @@ GoToDestination() {
     CurrentLocation = Destination;
 ```
 
-###Additional Classes
+### Additional Classes
+
 ```
 class Location {
     int mX;
     int mY;
     // with various accessors
 }
+```
